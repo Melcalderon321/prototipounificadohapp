@@ -11,7 +11,7 @@
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 </head>
 <body>
-    <!-- Selector de Vista (Mobile / Desktop) -->
+    <!-- Selector de Vista (Mobile / Modal) -->
     <div class="view-selector">
         <div class="view-selector-title">Vista</div>
         <button class="view-btn active" data-view="mobile" title="Vista Móvil">
@@ -35,11 +35,12 @@
                     <iconify-icon icon="solar:battery-charge-bold"></iconify-icon>
                 </div>
             </div>
-            <!-- Inicio Tab View -->
-            <div id="inicio-view" class="view-tab active-view">
+
+            <!-- Home View (Header + Main content) -->
+            <div id="home-view">
                 <!-- Header -->
                 <header class="main-header">
-                    <div class="user-info">
+                <div class="user-info">
                     <div class="greeting-row">
                         <span class="hello">Hola Maria 👋</span>
                     </div>
@@ -84,7 +85,7 @@
                             </div>
                         </div>
                         <div class="hero-visual">
-                            <img src="https://variables-happ.vercel.app/banner_piggy_final.png" alt="Ahorro" class="doctor-img-new">
+                            <img src="banner_piggy_final.png" alt="Ahorro" class="doctor-img-new">
                         </div>
                     </section>
 
@@ -93,7 +94,7 @@
                         <div class="main-action-circle">
                             <div class="circle-content">
                                 <div class="inner-asset">
-                                    <img src="https://variables-happ.vercel.app/bottle_user_final.png" alt="Medicine Bottle" class="bottle-inner">
+                                    <img src="bottle_user_final.png" alt="Medicine Bottle" class="bottle-inner">
                                 </div>
                                 <h3>Cotiza</h3>
 
@@ -171,7 +172,7 @@
                             </div>
                         </div>
                         <div class="hero-visual">
-                            <img src="https://variables-happ.vercel.app/banner_piggy_final.png" alt="Ahorro" class="doctor-img-new">
+                            <img src="banner_piggy_final.png" alt="Ahorro" class="doctor-img-new">
                         </div>
                     </section>
 
@@ -232,13 +233,13 @@
                                     </div>
                                     <div class="scanner-rx-wrapper">
                                         <div class="scanner-rx icon-rx">
-                                            <img src="https://variables-happ.vercel.app/rx_icon_final.png" alt="Receta" class="rx-img">
+                                            <img src="rx_icon_final.png" alt="Receta" class="rx-img">
                                         </div>
                                         <div class="scanner-rx icon-cart">
-                                            <img src="https://variables-happ.vercel.app/cart_icon.png" alt="Carrito" class="cart-img">
+                                            <img src="cart_icon.png" alt="Carrito" class="cart-img">
                                         </div>
                                         <div class="scanner-rx icon-piggy">
-                                            <img src="https://variables-happ.vercel.app/piggy_icon.png" alt="Ahorro" class="piggy-img">
+                                            <img src="piggy_icon.png" alt="Ahorro" class="piggy-img">
                                         </div>
                                     </div>
                                     <div class="scanner-laser"></div>
@@ -290,32 +291,32 @@
                     </div>
                 </div>
             </main>
+            </div>
 
             <!-- Virtual Assistant -->
-            <div class="ia-assistant">
+            <div class="ia-assistant" onclick="showView('ai')" style="cursor: pointer;">
                 <div class="chat-bubble">Soy happIA ¿Te ayudo?</div>
                 <div class="assistant-trigger">
-                    <img src="https://variables-happ.vercel.app/robot.png" alt="Happ IA">
+                    <img src="robot.png" alt="Happ IA">
                 </div>
             </div>
-            </div>
 
-            <!-- Mi Salud Tab View -->
-            <div id="mi-salud-view" class="view-tab" style="display: none;">
-                <!-- Header Mi Salud -->
+            <!-- Health View (Mi Salud) -->
+            <div id="health-view" class="view" style="display: none;">
                 <header class="docs-header">
-                    <button class="back-btn" onclick="goToHomeTab()">
-                        <iconify-icon icon="solar:alt-arrow-left-linear" style="color: #4A4A4A; font-size: 24px;"></iconify-icon>
+                    <button class="back-btn" onclick="showView('home')">
+                        <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
                     </button>
                     <h2>Mi Salud</h2>
-                    <div style="width: 40px;"></div>
+                    <div style="width: 44px;"></div>
                 </header>
 
                 <div class="health-view-content">
                     <div class="health-header-actions">
                         <div class="search-bar-container">
-                            <iconify-icon icon="solar:magnifer-linear" style="color: #94a3b8; font-size: 20px; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);"></iconify-icon>
-                            <input type="text" class="search-input" id="biomarker-search" placeholder="Buscar resultado..." oninput="filterBiomarkers()">
+                            <iconify-icon icon="solar:magnifer-linear"></iconify-icon>
+                            <input type="text" class="search-input" id="biomarker-search" placeholder="Buscar resultado..."
+                                oninput="filterBiomarkers()">
                         </div>
                         <button class="filter-btn-round" id="altered-filter-btn" onclick="toggleAlteredFilter(this)">
                             <span class="filter-btn-text">Alterados</span>
@@ -326,9 +327,11 @@
 
                     <div class="health-list-refined">
                         <!-- Group 0: Operativo Cardiovascular -->
-                        <div class="health-source-section" id="health-card-0" style="position: relative;">
-                            <span style="position: absolute; top: -8px; right: 20px; background: #22c55e; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; z-index: 2;">NUEVO</span>
-                            <div class="health-source-header-pro" onclick="toggleSection('health-card-0-content', this)">
+                        <div class="health-source-section" style="position: relative;" id="health-group-0">
+                            <span
+                                style="position: absolute; top: -8px; right: 20px; background: #22c55e; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; z-index: 2;">NUEVO</span>
+                            <div class="health-source-header-pro"
+                                onclick="toggleGroup('health-group-0')">
                                 <div class="hsh-icon-box" style="background: rgba(59, 130, 246, 0.1);">
                                     <iconify-icon icon="solar:heart-pulse-bold" style="color: #3b82f6; font-size: 24px;"></iconify-icon>
                                 </div>
@@ -337,13 +340,13 @@
                                     <p class="exam-date">10 mar 2026</p>
                                 </div>
                                 <div class="card-action-group">
-                                    <button class="delete-card-btn" onclick="deleteHealthCard('health-card-0', event)">
-                                        <iconify-icon icon="solar:trash-bin-trash-linear" style="color: #ef4444; font-size: 20px;"></iconify-icon>
+                                    <button class="delete-card-btn" onclick="deleteHealthCard('health-group-0', event)">
+                                        <iconify-icon icon="solar:trash-bin-trash-linear" style="color: #ef4444; font-size: 18px;"></iconify-icon>
                                     </button>
                                 </div>
                                 <iconify-icon icon="solar:alt-arrow-down-linear" class="hs-chevron rotated" style="color: #94a3b8; font-size: 24px;"></iconify-icon>
                             </div>
-                            <div class="health-source-content expanded" id="health-card-0-content">
+                            <div class="health-source-content expanded">
                                 <div style="position: relative;">
                                     <div class="ia-summary-card">
                                         <div class="ia-summary-card-inner">
@@ -358,14 +361,19 @@
                                             </div>
                                             <div class="ia-preview">
                                                 <ul class="ia-preview-list clamped">
-                                                    <li data-text="El valor de 145/95 mmHg supera el rango normal y requiere control médico y seguimiento continuado.">
-                                                        <strong>Presión arterial elevada:</strong> <span class="ia-typed-text">El valor de 145/95 mmHg supera el rango normal...</span>
+                                                    <li
+                                                        data-text="El valor de 145/95 mmHg supera el rango normal y requiere control médico y seguimiento continuado.">
+                                                        <strong>Presión arterial elevada:</strong> <span
+                                                            class="ia-typed-text">El valor de 145/95 mmHg supera el rango normal...</span>
                                                     </li>
-                                                    <li data-text="La glucosa HGT de 126 mg/dL indica posible hiperglucemia; se recomienda evaluación médica urgente.">
+                                                    <li
+                                                        data-text="La glucosa HGT de 126 mg/dL indica posible hiperglucemia; se recomienda evaluación médica urgente.">
                                                         <strong>Glucosa en riesgo:</strong> <span class="ia-typed-text">La glucosa HGT de 126 mg/dL indica posible hiperglucemia...</span>
                                                     </li>
-                                                    <li class="ia-extra" data-text="Un IMC de 28.7 sugiere sobrepeso moderado, que puede influir en la salud cardiovascular ❤️.">
-                                                        <strong>IMC con sobrepeso:</strong> <span class="ia-typed-text"></span>
+                                                    <li class="ia-extra"
+                                                        data-text="Un IMC de 28.7 sugiere sobrepeso moderado, que puede influir en la salud cardiovascular ❤️.">
+                                                        <strong>IMC con sobrepeso:</strong> <span
+                                                            class="ia-typed-text"></span>
                                                     </li>
                                                 </ul>
                                                 <div class="ia-preview-fade"></div>
@@ -381,7 +389,7 @@
                                         <div class="header-line"></div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Presión Sistólica', 'Operativo Cardiovascular')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Presión Sistólica</h5>
@@ -392,7 +400,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Presión Diastólica', 'Operativo Cardiovascular')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Presión Diastólica</h5>
@@ -403,7 +411,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Glucosa (HGT)', 'Operativo Cardiovascular')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Glucosa (HGT) <span class="badge-critico">CRÍTICO</span></h5>
@@ -414,7 +422,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('IMC', 'Operativo Cardiovascular')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>IMC</h5>
@@ -430,8 +438,9 @@
                         </div>
 
                         <!-- Group 1: Examen María -->
-                        <div class="health-source-section" id="health-card-1" style="position: relative;">
-                            <div class="health-source-header-pro" onclick="toggleSection('health-card-1-content', this)">
+                        <div class="health-source-section" style="position: relative;" id="health-group-1">
+                            <div class="health-source-header-pro"
+                                onclick="toggleGroup('health-group-1')">
                                 <div class="hsh-icon-box" style="background: rgba(239, 68, 68, 0.1);">
                                     <iconify-icon icon="solar:document-medicine-bold" style="color: #ef4444; font-size: 24px;"></iconify-icon>
                                 </div>
@@ -440,13 +449,13 @@
                                     <p class="exam-date">10 mar 2026</p>
                                 </div>
                                 <div class="card-action-group">
-                                    <button class="delete-card-btn" onclick="deleteHealthCard('health-card-1', event)">
-                                        <iconify-icon icon="solar:trash-bin-trash-linear" style="color: #ef4444; font-size: 20px;"></iconify-icon>
+                                    <button class="delete-card-btn" onclick="deleteHealthCard('health-group-1', event)">
+                                        <iconify-icon icon="solar:trash-bin-trash-linear" style="color: #ef4444; font-size: 18px;"></iconify-icon>
                                     </button>
                                 </div>
                                 <iconify-icon icon="solar:alt-arrow-down-linear" class="hs-chevron" style="color: #94a3b8; font-size: 24px;"></iconify-icon>
                             </div>
-                            <div class="health-source-content" id="health-card-1-content">
+                            <div class="health-source-content">
                                 <div class="ia-summary-card">
                                     <div class="ia-summary-card-inner">
                                         <div class="ia-header" onclick="toggleIaSummary(this)">
@@ -460,16 +469,22 @@
                                         </div>
                                         <div class="ia-preview">
                                             <ul class="ia-preview-list clamped">
-                                                <li data-text="Presencia de bacterias (moderada cantidad), leucocitos e indicios de proteínas.">
-                                                    <strong>⚠️ Alerta Urinaria:</strong> <span class="ia-typed-text">Presencia de bacterias (moderada cantidad)...</span>
+                                                <li
+                                                    data-text="Presencia de bacterias (moderada cantidad), leucocitos e indicios de proteínas.">
+                                                    <strong>⚠️ Alerta Urinaria:</strong> <span
+                                                        class="ia-typed-text">Presencia de bacterias (moderada cantidad)...</span>
                                                 </li>
-                                                <li data-text="Colesterol (214 mg/dL) y Triglicéridos (170 mg/dL) levemente elevados.">
-                                                    <strong>📊 Perfil Lipídico:</strong> <span class="ia-typed-text">Colesterol (214 mg/dL) y Triglicéridos...</span>
+                                                <li
+                                                    data-text="Colesterol (214 mg/dL) y Triglicéridos (170 mg/dL) levemente elevados.">
+                                                    <strong>📊 Perfil Lipídico:</strong> <span
+                                                        class="ia-typed-text">Colesterol (214 mg/dL) y Triglicéridos...</span>
                                                 </li>
-                                                <li class="ia-extra" data-text="Fosfatasa Alcalina (139 U/L) fuera de rango. Glucosa (73 mg/dL) y TSH (2.14 uUI/mL) normales.">
+                                                <li class="ia-extra"
+                                                    data-text="Fosfatasa Alcalina (139 U/L) fuera de rango. Glucosa (73 mg/dL) y TSH (2.14 uUI/mL) normales.">
                                                     <strong>🧪 Bioquímica:</strong> <span class="ia-typed-text"></span>
                                                 </li>
-                                                <li class="ia-extra" data-text="Los hallazgos en la orina sugieren una posible infección. Aumenta tu consumo de agua y consulta a tu médico para evaluar tratamiento.">
+                                                <li class="ia-extra"
+                                                    data-text="Los hallazgos en la orina sugieren una posible infección. Aumenta tu consumo de agua y consulta a tu médico para evaluar tratamiento.">
                                                     <strong>💡 Recomendación:</strong> <span class="ia-typed-text"></span>
                                                 </li>
                                             </ul>
@@ -485,7 +500,7 @@
                                         <div class="header-line"></div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Colesterol Total', 'Examen María')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Colesterol Total <span class="badge-critico">ALTO</span></h5>
@@ -496,7 +511,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Triglicéridos', 'Examen María')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Triglicéridos <span class="badge-critico">ALTO</span></h5>
@@ -507,7 +522,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Colesterol HDL', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Colesterol HDL</h5>
@@ -518,7 +533,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Colesterol LDL', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Colesterol LDL</h5>
@@ -529,7 +544,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Colesterol VLDL', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Colesterol VLDL</h5>
@@ -540,7 +555,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Índice 1 (LDL/HDL)', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Índice 1 (LDL/HDL)</h5>
@@ -551,7 +566,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Índice 2 (COT/HDL)', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Índice 2 (COT/HDL)</h5>
@@ -569,7 +584,7 @@
                                         <div class="header-line"></div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Fosfatasa Alcalina', 'Examen María')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Fosfatasa Alcalina <span class="badge-critico">ALTA</span></h5>
@@ -580,7 +595,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Albúmina', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Albúmina</h5>
@@ -591,7 +606,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Proteínas Totales', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Proteínas Totales</h5>
@@ -602,7 +617,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Glicemia Basal', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Glicemia Basal</h5>
@@ -613,7 +628,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Nitrógeno Ureico', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Nitrógeno Ureico</h5>
@@ -624,7 +639,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Ácido Úrico', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Ácido Úrico</h5>
@@ -635,7 +650,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Calcio', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Calcio</h5>
@@ -646,7 +661,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Fósforo', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Fósforo</h5>
@@ -657,7 +672,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Deshidrogenasa Láctica (LDH)', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Deshidrogenasa Láctica (LDH)</h5>
@@ -668,7 +683,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Transaminasa GOT', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Transaminasa GOT</h5>
@@ -679,7 +694,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Bilirrubina Total', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Bilirrubina Total</h5>
@@ -697,7 +712,7 @@
                                         <div class="header-line"></div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('TSH (Hormona Tiroestimulante)', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>TSH (Hormona Tiroestimulante)</h5>
@@ -715,7 +730,7 @@
                                         <div class="header-line"></div>
                                     </div>
 
-                                    <div class="biomarker-card-slim critical" onclick="openHistoryModal('Bacterias', 'Examen María')">
+                                    <div class="biomarker-card-slim critical">
                                         <div class="status-glow red"></div>
                                         <div class="slim-info">
                                             <h5>Bacterias <span class="badge-critico">PRESENTE</span></h5>
@@ -725,7 +740,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Proteínas', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Proteínas</h5>
@@ -735,7 +750,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Cuerpos cetónicos', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Cuerpos cetónicos</h5>
@@ -745,7 +760,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Urobilinógeno', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Urobilinógeno</h5>
@@ -755,7 +770,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Leucocitos', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Leucocitos</h5>
@@ -765,7 +780,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Aspecto', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Aspecto</h5>
@@ -775,7 +790,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('pH', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>pH</h5>
@@ -785,7 +800,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Nitritos', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Nitritos</h5>
@@ -795,7 +810,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Bilirrubina', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Bilirrubina</h5>
@@ -805,7 +820,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Glucosa (Orina)', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Glucosa</h5>
@@ -815,7 +830,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Eritrocitos', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Eritrocitos</h5>
@@ -825,7 +840,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Cilindros', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Cilindros</h5>
@@ -835,7 +850,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Cristales', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Cristales</h5>
@@ -845,7 +860,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Color', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Color</h5>
@@ -855,7 +870,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim success" onclick="openHistoryModal('Densidad', 'Examen María')">
+                                    <div class="biomarker-card-slim success">
                                         <div class="status-glow green"></div>
                                         <div class="slim-info">
                                             <h5>Densidad</h5>
@@ -865,7 +880,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Células epiteliales', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Células epiteliales</h5>
@@ -875,7 +890,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="biomarker-card-slim warning" onclick="openHistoryModal('Mucus', 'Examen María')">
+                                    <div class="biomarker-card-slim warning">
                                         <div class="status-glow yellow"></div>
                                         <div class="slim-info">
                                             <h5>Mucus</h5>
@@ -890,12 +905,308 @@
                     </div>
                 </div>
 
-                <!-- Floating Action Button for Health -->
+                <!-- Floating Action Button -->
                 <div class="health-fab-container">
-                    <button class="health-fab" id="health-main-fab">
-                        <iconify-icon icon="solar:add-circle-bold" style="color: #ffffff; font-size: 20px;"></iconify-icon>
-                        <span>Resultados</span>
+                    <button class="health-fab" id="main-fab" onclick="openResultados()">
+                        <iconify-icon icon="solar:add-circle-bold" id="fab-icon" style="color: #ffffff; font-size: 26px;"></iconify-icon>
+                        <span id="fab-text">Resultados</span>
                     </button>
+                </div>
+            </div>
+
+            <!-- Documents View -->
+            <div id="docs-view" class="view" style="display: none;">
+                <header class="docs-header">
+                    <button class="back-btn" onclick="showView('home')">
+                        <iconify-icon icon="solar:alt-arrow-left-linear" style="font-size: 22px; color: #4A4A4A;"></iconify-icon>
+                    </button>
+                    <h2>Documentos</h2>
+                    <div style="width: 40px;"></div> <!-- Spacer to keep title centered -->
+                </header>
+
+                <div class="docs-content">
+                    <!-- Filter Section Refined -->
+                    <div class="filter-section-refining">
+                        <div class="filter-pills-refining">
+                            <button class="pill-ref" onclick="filterDocs('recetas', this)">Recetas</button>
+                            <button class="pill-ref" onclick="filterDocs('examenes', this)">Exámenes</button>
+                            <button class="pill-ref" onclick="filterDocs('otros', this)">Otros</button>
+                            <div class="hsh-clear-filters" id="docs-reset-filter" onclick="filterDocs('all', null)">
+                                <iconify-icon icon="solar:refresh-circle-bold" style="font-size: 22px; color: #94a3b8;"></iconify-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="docs-list">
+                        <!-- Section Recientes -->
+                        <div class="list-section">
+
+                            <!-- Card 1: Exam Pending -->
+                            <div class="doc-card-hq" data-type="examenes" id="doc-card-1"
+                                onclick="openViewModal('Preventivo de audiometría', 'Examen', '24 Oct 2025', 'solar:document-medicine-linear')"
+                                style="cursor: pointer;">
+                                <span class="hq-new-badge">NUEVO</span>
+                                <div class="doc-icon-container exam-vibe">
+                                    <iconify-icon icon="solar:document-medicine-linear" style="font-size: 26px; color: #3b82f6;"></iconify-icon>
+                                </div>
+                                <div class="doc-body-hq">
+                                    <div class="doc-title-hq">
+                                        <div class="title-group-hq">
+                                            <h3 id="name-1">Preventivo de audiometría</h3>
+                                        </div>
+                                        <div class="card-action-group">
+                                            <button class="meatballs-btn" onclick="toggleDocMenu(1, event)">
+                                                <iconify-icon icon="solar:menu-dots-bold" style="font-size: 14px; color: #94a3b8;"></iconify-icon>
+                                            </button>
+                                        </div>
+                                        <div class="doc-dropdown" id="menu-1" onclick="event.stopPropagation()">
+                                            <div class="dropdown-item primary-action" onclick="analyzeDoc(1)">
+                                                <iconify-icon icon="solar:magic-stick-3-linear" style="font-size: 18px; color: #3b82f6;"></iconify-icon>
+                                                Analizar
+                                            </div>
+                                            <div class="dropdown-item" onclick="openEditModal(1)">
+                                                <iconify-icon icon="solar:pen-new-square-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Editar
+                                            </div>
+                                            <div class="dropdown-item" onclick="shareDoc(1)">
+                                                <iconify-icon icon="solar:upload-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Compartir
+                                            </div>
+                                            <div class="dropdown-item delete" onclick="deleteDoc(1)">
+                                                <iconify-icon icon="solar:trash-bin-trash-linear" style="font-size: 18px; color: #ef4444;"></iconify-icon>
+                                                Borrar
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="doc-meta-hq">
+                                        <span class="tag-hq color-exam">EXAMEN</span>
+                                        <span class="time-hq" id="date-1">Hace 5 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Exam Analyzed -->
+                            <div class="doc-card-hq" data-type="examenes" id="doc-card-2"
+                                onclick="openViewModal('Perfil Bioquímico', 'Examen', 'Ayer', 'solar:document-medicine-linear')"
+                                style="cursor: pointer;">
+                                <div class="doc-icon-container exam-vibe">
+                                    <iconify-icon icon="solar:document-medicine-linear" style="font-size: 26px; color: #3b82f6;"></iconify-icon>
+                                </div>
+                                <div class="doc-body-hq">
+                                    <div class="doc-title-hq">
+                                        <div class="title-group-hq">
+                                            <h3 id="name-2">Perfil Bioquímico</h3>
+                                        </div>
+                                        <div class="card-action-group">
+                                            <button class="meatballs-btn" onclick="toggleDocMenu(2, event)">
+                                                <iconify-icon icon="solar:menu-dots-bold" style="font-size: 14px; color: #94a3b8;"></iconify-icon>
+                                            </button>
+                                        </div>
+                                        <div class="doc-dropdown" id="menu-2" onclick="event.stopPropagation()">
+                                            <div class="dropdown-item primary-action" onclick="openViewModal('Perfil Bioquímico', 'Examen', 'Ayer', 'solar:document-medicine-linear')">
+                                                <iconify-icon icon="solar:document-medicine-linear" style="font-size: 18px; color: #3b82f6;"></iconify-icon>
+                                                Resultado
+                                            </div>
+                                            <div class="dropdown-item" onclick="openEditModal(2)">
+                                                <iconify-icon icon="solar:pen-new-square-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Editar
+                                            </div>
+                                            <div class="dropdown-item" onclick="shareDoc(2)">
+                                                <iconify-icon icon="solar:upload-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Compartir
+                                            </div>
+                                            <div class="dropdown-item delete" onclick="deleteDoc(2)">
+                                                <iconify-icon icon="solar:trash-bin-trash-linear" style="font-size: 18px; color: #ef4444;"></iconify-icon>
+                                                Borrar
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="doc-meta-hq">
+                                        <span class="tag-hq color-exam">EXAMEN</span>
+                                        <span class="ai-indicator"><span class="sparkle">✦</span> Analizado</span>
+                                        <span class="time-hq" id="date-2">Ayer</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Recipe Pending -->
+                            <div class="doc-card-hq" data-type="recetas" id="doc-card-3"
+                                onclick="openViewModal('Omeprazol 20mg', 'Receta', 'Hoy, 10:20 AM', 'solar:pill-linear')"
+                                style="cursor: pointer;">
+                                <div class="doc-icon-container recipe-vibe">
+                                    <iconify-icon icon="solar:pill-linear" style="font-size: 26px; color: #10b981;"></iconify-icon>
+                                </div>
+                                <div class="doc-body-hq">
+                                    <div class="doc-title-hq">
+                                        <div class="title-group-hq">
+                                            <h3 id="name-3">Omeprazol 20mg</h3>
+                                        </div>
+                                        <div class="card-action-group">
+                                            <button class="meatballs-btn" onclick="toggleDocMenu(3, event)">
+                                                <iconify-icon icon="solar:menu-dots-bold" style="font-size: 14px; color: #94a3b8;"></iconify-icon>
+                                            </button>
+                                        </div>
+                                        <div class="doc-dropdown" id="menu-3" onclick="event.stopPropagation()">
+                                            <div class="dropdown-item primary-action success" onclick="quoteDoc(3)">
+                                                <iconify-icon icon="solar:pill-linear" style="font-size: 18px; color: #10b981;"></iconify-icon>
+                                                Cotizar
+                                            </div>
+                                            <div class="dropdown-item" onclick="openEditModal(3)">
+                                                <iconify-icon icon="solar:pen-new-square-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Editar
+                                            </div>
+                                            <div class="dropdown-item" onclick="shareDoc(3)">
+                                                <iconify-icon icon="solar:upload-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Compartir
+                                            </div>
+                                            <div class="dropdown-item delete" onclick="deleteDoc(3)">
+                                                <iconify-icon icon="solar:trash-bin-trash-linear" style="font-size: 18px; color: #ef4444;"></iconify-icon>
+                                                Borrar
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="doc-meta-hq">
+                                        <span class="tag-hq color-recipe">RECETA</span>
+                                        <span class="time-hq" id="date-3">Hoy, 10:20 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Recipe Quoted -->
+                            <div class="doc-card-hq" data-type="recetas" id="doc-card-4"
+                                onclick="openViewModal('Amoxicilina 500mg', 'Receta', 'Hoy, 09:00 AM', 'solar:pill-linear')"
+                                style="cursor: pointer;">
+                                <div class="doc-icon-container recipe-vibe">
+                                    <iconify-icon icon="solar:pill-linear" style="font-size: 26px; color: #10b981;"></iconify-icon>
+                                </div>
+                                <div class="doc-body-hq">
+                                    <div class="doc-title-hq">
+                                        <div class="title-group-hq">
+                                            <h3 id="name-4">Amoxicilina 500mg</h3>
+                                        </div>
+                                        <div class="card-action-group">
+                                            <button class="meatballs-btn" onclick="toggleDocMenu(4, event)">
+                                                <iconify-icon icon="solar:menu-dots-bold" style="font-size: 14px; color: #94a3b8;"></iconify-icon>
+                                            </button>
+                                        </div>
+                                        <div class="doc-dropdown" id="menu-4" onclick="event.stopPropagation()">
+                                            <div class="dropdown-item primary-action success" onclick="viewCart(4)">
+                                                <iconify-icon icon="solar:cart-large-2-linear" style="font-size: 18px; color: #10b981;"></iconify-icon>
+                                                Ver Carrito
+                                            </div>
+                                            <div class="dropdown-item" onclick="openEditModal(4)">
+                                                <iconify-icon icon="solar:pen-new-square-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Editar
+                                            </div>
+                                            <div class="dropdown-item" onclick="shareDoc(4)">
+                                                <iconify-icon icon="solar:upload-linear" style="font-size: 18px; color: #64748b;"></iconify-icon>
+                                                Compartir
+                                            </div>
+                                            <div class="dropdown-item delete" onclick="deleteDoc(4)">
+                                                <iconify-icon icon="solar:trash-bin-trash-linear" style="font-size: 18px; color: #ef4444;"></iconify-icon>
+                                                Borrar
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="doc-meta-hq">
+                                        <span class="tag-hq color-recipe">RECETA</span>
+                                        <span class="ai-indicator"><span class="sparkle">✦</span> Cotizado</span>
+                                        <span class="time-hq" id="date-4">Hoy, 09:00 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> <!-- closing list-section Anteriores -->
+                    </div> <!-- closing docs-list -->
+                </div> <!-- closing docs-content -->
+
+                <!-- Floating Action Button for Documentos -->
+                <div class="health-fab-container">
+                    <button class="health-fab" id="docs-main-fab" onclick="document.getElementById('upload-input').click()">
+                        <iconify-icon icon="solar:add-circle-bold" id="docs-fab-icon" style="font-size: 26px; color: #ffffff;"></iconify-icon>
+                        <span id="docs-fab-text">Añadir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Happ IA View -->
+            <div id="ai-view" class="view" style="display: none;">
+                <header class="chat-header">
+                    <button class="back-btn-minimal" onclick="showView('home')">
+                        <iconify-icon icon="solar:alt-arrow-left-linear" style="font-size: 22px; color: #4A4A4A;"></iconify-icon>
+                    </button>
+                    <div class="bot-status-compact">
+                        <div class="bot-avatar-mini">
+                            <img src="robot.png" alt="bot">
+                        </div>
+                        <div class="bot-info-mini">
+                            <h3>Happ IA</h3>
+                            <span class="status-online"><span class="dot"></span> Online</span>
+                        </div>
+                    </div>
+                    <button class="menu-btn-minimal">
+                        <iconify-icon icon="solar:menu-dots-bold" style="font-size: 22px; color: #4A4A4A;"></iconify-icon>
+                    </button>
+                </header>
+
+                <div class="chat-content">
+                    <div class="welcome-screen" id="ai-welcome-screen">
+                        <div class="chat-glow-mid"></div>
+                        <img src="robot.png" alt="Happ IA Large" class="main-bot-img">
+                        <div class="welcome-text">
+                            <p>¡Hola! 👋 Estoy aquí para ayudarte.</p>
+                            <p>Puedo resolver tus dudas sobre:</p>
+                            <p class="suggest-plain">tu seguro, tus beneficios y tu previsión de salud.</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages-container" style="display: none;">
+                        <!-- Messages will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Suggestion Chips Carousel -->
+                <div class="suggestion-chips-track" id="suggestion-chips-track">
+                    <div class="chips-inner" id="chips-inner">
+                        <button class="suggestion-chip" onclick="sendChip(this)">❓ ¿Qué cubre mi plan?</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">💊 Beneficios en medicamentos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🦷 Cobertura dental</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">👨‍⚕️ Consultas médicas</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">📋 Ver mis beneficios</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🏥 Hospitalización</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🧠 Salud mental</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">👓 Beneficios ópticos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">💉 Vacunas y prevención</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🤰 Cobertura maternal</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🩺 Exámenes médicos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🚑 Urgencias y emergencias</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🏥 Centros en convenio</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">📍 Buscar prestadores</button>
+                        <!-- Duplicated for seamless loop -->
+                        <button class="suggestion-chip" onclick="sendChip(this)">❓ ¿Qué cubre mi plan?</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">💊 Beneficios en medicamentos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🦷 Cobertura dental</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">👨‍⚕️ Consultas médicas</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">📋 Ver mis beneficios</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🏥 Hospitalización</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🧠 Salud mental</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">👓 Beneficios ópticos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">💉 Vacunas y prevención</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🤰 Cobertura maternal</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🩺 Exámenes médicos</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🚑 Urgencias y emergencias</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">🏥 Centros en convenio</button>
+                        <button class="suggestion-chip" onclick="sendChip(this)">📍 Buscar prestadores</button>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <input type="text" placeholder="Escribe un mensaje..." class="chat-input" id="chat-input" onkeydown="if(event.key === 'Enter') handleSendMsg()">
+                        <button class="send-btn-primary" onclick="handleSendMsg()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white">
+                                <path d="M3.4 20.4L20.85 12.92a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.11L4 11h8a1 1 0 0 1 0 2H4l-1.99 6.29A1 1 0 0 0 3.4 20.4z"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -920,26 +1231,26 @@
 
                 <!-- Main Menu Items (Mobile y Desktop) -->
                 <div class="nav-menu-links">
-                    <a href="#" class="nav-item active" data-tab="inicio">
+                    <a href="#" class="nav-item active" id="nav-home">
                         <div class="nav-icon-wrap">
                             <iconify-icon icon="solar:home-2-bold-duotone"></iconify-icon>
                         </div>
                         <span>Inicio</span>
                     </a>
-                    <a href="#" class="nav-item" data-tab="documentos">
+                    <a href="#" class="nav-item" id="nav-docs">
                         <div class="nav-icon-wrap">
                             <iconify-icon icon="solar:document-bold-duotone"></iconify-icon>
                             <span class="nav-badge"></span>
                         </div>
                         <span>Documentos</span>
                     </a>
-                    <a href="#" class="nav-item" data-tab="mi-salud">
+                    <a href="#" class="nav-item" id="nav-health">
                         <div class="nav-icon-wrap">
                             <iconify-icon icon="solar:heart-pulse-bold-duotone"></iconify-icon>
                         </div>
                         <span>Mi Salud</span>
                     </a>
-                    <a href="#" class="nav-item" data-tab="happ-ia">
+                    <a href="#" class="nav-item" id="nav-ai">
                         <div class="nav-icon-wrap">
                             <iconify-icon icon="solar:magic-stick-3-bold-duotone"></iconify-icon>
                         </div>
@@ -1068,7 +1379,7 @@
             <div class="modal-step-content" id="modal-loading-content" style="display: none;">
                 <div class="loading-doctor-container">
                     <div class="loading-doctor-glow"></div>
-                    <img src="https://variables-happ.vercel.app/doctor.png" alt="Doctor" class="loading-doctor-img">
+                    <img src="doctor.png" alt="Doctor" class="loading-doctor-img">
                 </div>
                 <div class="loading-spinner-container">
                     <div class="pulse-bubble"></div>
@@ -1134,44 +1445,121 @@
             </div>
         </div>
 
-        <!-- History Modal -->
-        <div class="modal-ref" id="history-modal">
-            <div class="modal-content-ref history-modal-body">
-                <div class="modal-header-ref" style="padding: 20px 20px 10px;">
+        <!-- Modals de Gestión de Documentos -->
+        <!-- View Modal -->
+        <div class="modal-ref" id="view-modal">
+            <div class="modal-content-ref modal-view-large">
+                <div class="modal-header-ref">
                     <div>
-                        <h2 class="modal-title-hq" id="history-modal-name">Glucosa en ayunas</h2>
-                        <p class="modal-desc-hq" id="history-modal-meta">Perfil Glicémico</p>
+                        <h2 class="modal-title-hq" id="modal-view-name">Preventivo de audiometría</h2>
+                        <p class="modal-desc-hq" id="modal-view-meta">Examen - 24 Oct 2025</p>
                     </div>
-                    <button class="modal-close-btn" onclick="closeHistoryModal()">
-                        <iconify-icon icon="solar:close-circle-linear" style="color: #64748b; font-size: 24px;"></iconify-icon>
+                    <button class="modal-close-btn" onclick="closeModal('view-modal')">
+                        <iconify-icon icon="solar:close-circle-linear" style="font-size: 20px; color: #64748b;"></iconify-icon>
                     </button>
                 </div>
-
-                <div class="history-filter-bar">
-                    <label>Fecha</label>
-                    <div class="history-select-wrapper">
-                        <select class="history-select" id="history-date-filter" onchange="updateHistoryList()">
-                            <option value="all">Todas las fechas</option>
-                            <option value="7">Últimos 7 días</option>
-                            <option value="30">Últimos 30 días</option>
-                            <option value="90">Últimos 90 días</option>
-                        </select>
-                    </div>
+                <div class="prescription-preview" id="prescription-preview-box">
+                    <iconify-icon id="document-preview-icon" icon="solar:document-text-linear" style="font-size: 120px; color: #cbd5e1;"></iconify-icon>
+                    <img id="document-preview-img" src="" alt="preview" style="display: none; max-width: 100%;">
                 </div>
-
-                <div class="history-list" id="history-data-container">
-                    <!-- Data will be injected here -->
-                </div>
-
-                <div class="modal-actions-hq" style="padding: 20px;">
-                    <button class="action-btn-small secondary" style="width: 100%;" onclick="closeHistoryModal()">Cerrar</button>
+                <div class="modal-actions-hq" style="margin-top: 24px; grid-template-columns: 1fr 1fr; display: grid;">
+                    <button class="action-btn-small primary" id="modal-view-share-btn">Compartir</button>
+                    <button class="action-btn-small secondary" onclick="downloadDoc(0)">Descargar</button>
                 </div>
             </div>
         </div>
+
+        <!-- Edit Modal -->
+        <div class="modal-ref" id="edit-modal">
+            <div class="modal-content-ref">
+                <h2 class="modal-title-hq">Editar</h2>
+                <p class="modal-desc-hq">Elige un nombre descriptivo para identificar este documento.</p>
+                <div class="hq-input-group">
+                    <label>Nombre del documento</label>
+                    <input type="text" id="edit-doc-input" class="hq-input-field" placeholder="Ej. Receta Control">
+                </div>
+                <div class="hq-input-group" style="margin-top: 15px;">
+                    <label>Fecha</label>
+                    <input type="text" id="edit-date-input" class="hq-input-field" placeholder="Ej. 10 Oct 2025">
+                </div>
+                <div class="modal-actions-hq" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="action-btn-small secondary" onclick="closeModal('edit-modal')">Cancelar</button>
+                    <button class="action-btn-small primary" id="save-name-btn">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Modal -->
+        <div class="modal-ref share-modal" id="share-modal">
+            <div class="modal-content-ref">
+                <div class="sheet-handle"></div>
+                <h2 class="modal-title-hq">Compartir documento</h2>
+                <p class="modal-desc-hq">Envía este archivo de forma segura por correo.</p>
+                <div class="hq-input-group" style="margin-top: 24px;">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="share-email-input" class="hq-input-field" placeholder="ejemplo@correo.com">
+                </div>
+                <div class="modal-actions-hq" style="display: grid; gap: 12px;">
+                    <button class="action-btn-small primary" style="width: 100%; padding: 12px;"
+                        onclick="sendEmailShare()">Enviar documento</button>
+                    <button class="action-btn-small secondary" style="width: 100%; padding: 12px;"
+                        onclick="closeModal('share-modal')">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Progress Modal -->
+        <div class="modal-ref" id="upload-modal">
+            <div class="modal-content-ref modal-upload-fullscreen">
+                <div class="upload-analysis-content">
+                    <div id="upload-loading-ui">
+                        <div class="analysis-doctor-container">
+                            <img src="doctor.png" alt="Doctor Analysis" class="doctor-anim-image">
+                            <div class="analysis-spinner"></div>
+                        </div>
+                        
+                        <div class="analysis-text-main">
+                            <h2 class="analysis-title">Analizando archivo</h2>
+                            <p id="upload-modal-filename" class="analysis-filename">archivo.pdf</p>
+                        </div>
+
+                        <div class="analysis-steps">
+                            <div class="analysis-step" id="step-detecting">
+                                <span class="step-indicator"></span>
+                                <span class="step-text">Detectando medicamentos...</span>
+                            </div>
+                            <div class="analysis-step" id="step-validating">
+                                <span class="step-indicator"></span>
+                                <span class="step-text">Validando tu receta...</span>
+                            </div>
+                            <div class="analysis-step" id="step-finalizing">
+                                <span class="step-indicator"></span>
+                                <span class="step-text">Armando tu carrito...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="upload-success-ui" style="display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                        <div class="upload-success-icon-large">
+                            <iconify-icon icon="solar:check-read-bold" style="font-size: 48px; color: #ffffff;"></iconify-icon>
+                        </div>
+                        <h2 class="modal-title-hq" style="margin: 20px 0 5px; font-size: 24px;">¡Listo!</h2>
+                        <p class="upload-status-text" style="font-size: 16px;">Receta analizada con éxito</p>
+                        <span id="upload-success-filename" class="upload-filename" style="margin-bottom: 30px;">archivo.pdf</span>
+                        <button class="action-btn-small primary" onclick="viewCart(0)" style="width: 200px; border-radius: 12px; height: 50px; font-size: 16px;">Ver carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden File Input for Upload Simulation -->
+        <input type="file" id="upload-input" style="display: none" onchange="handleUpload(this)">
     </div>
 
+
+
     <script>
-        // Obtener el prefijo del modal según la vista activa (movil)
+        // Obtener el prefijo del modal
         function getModalPrefix() {
             return 'movil';
         }
@@ -1195,90 +1583,154 @@
             }, '', url.toString());
         }
 
-        // Nav item active toggle and view switcher
+        // Nav item active toggle y enrutador
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', function(e) {
                 e.preventDefault();
                 if (this.classList.contains('footer-link')) return; // Evita activar links del pie de menú
                 document.querySelectorAll('.nav-item:not(.footer-link)').forEach(i => i.classList.remove('active'));
                 this.classList.add('active');
-                
-                // Switch view
-                const tab = this.getAttribute('data-tab');
-                if (tab) {
-                    // Hide all view tabs
-                    document.querySelectorAll('.view-tab').forEach(view => {
-                        view.style.display = 'none';
-                        view.classList.remove('active-view');
-                    });
-                    
-                    // Show target view tab
-                    let targetViewId = tab + '-view';
-                    if (tab === 'documentos' || tab === 'happ-ia') {
-                        targetViewId = 'inicio-view'; // fallback to home view
-                    }
-                    
-                    const targetView = document.getElementById(targetViewId);
-                    if (targetView) {
-                        targetView.style.display = 'block';
-                        targetView.classList.add('active-view');
-                    }
+
+                if (this.id === 'nav-home') {
+                    showView('home');
+                } else if (this.id === 'nav-health') {
+                    showView('health');
+                } else if (this.id === 'nav-docs') {
+                    showView('docs');
+                } else if (this.id === 'nav-ai') {
+                    showView('ai');
                 }
             });
         });
 
-        // ── Health View Interactivity Scripts ──
-        function goToHomeTab() {
-            const inicioNavItem = document.querySelector('.nav-item[data-tab="inicio"]');
-            if (inicioNavItem) {
-                inicioNavItem.click();
+        // Función para cambiar de vista (Inicio / Mi Salud / Documentos / Happ IA)
+        function showView(viewId) {
+            const homeView = document.getElementById('home-view');
+            const healthView = document.getElementById('health-view');
+            const docsView = document.getElementById('docs-view');
+            const aiView = document.getElementById('ai-view');
+            const assistant = document.querySelector('.ia-assistant');
+            
+            // Bottom navigation elements to show/hide
+            const bottomNav = document.querySelector('.bottom-nav');
+            const navGlow = document.querySelector('.nav-glow');
+
+            document.querySelectorAll('.nav-menu-links .nav-item').forEach(i => i.classList.remove('active'));
+
+            if (viewId === 'home') {
+                if (homeView) homeView.style.display = 'block';
+                if (healthView) healthView.style.display = 'none';
+                if (docsView) docsView.style.display = 'none';
+                if (aiView) aiView.style.display = 'none';
+                const navHome = document.getElementById('nav-home');
+                if (navHome) navHome.classList.add('active');
+                if (assistant) assistant.style.display = 'flex';
+                
+                // Show bottom nav and glow
+                if (bottomNav) bottomNav.style.display = 'flex';
+                if (navGlow) navGlow.style.display = 'block';
+            } else if (viewId === 'health') {
+                if (homeView) homeView.style.display = 'none';
+                if (healthView) healthView.style.display = 'block';
+                if (docsView) docsView.style.display = 'none';
+                if (aiView) aiView.style.display = 'none';
+                const navHealth = document.getElementById('nav-health');
+                if (navHealth) navHealth.classList.add('active');
+                if (assistant) assistant.style.display = 'none';
+                
+                // Show bottom nav and glow
+                if (bottomNav) bottomNav.style.display = 'flex';
+                if (navGlow) navGlow.style.display = 'block';
+            } else if (viewId === 'docs') {
+                if (homeView) homeView.style.display = 'none';
+                if (healthView) healthView.style.display = 'none';
+                if (docsView) docsView.style.display = 'block';
+                if (aiView) aiView.style.display = 'none';
+                const navDocs = document.getElementById('nav-docs');
+                if (navDocs) navDocs.classList.add('active');
+                if (assistant) assistant.style.display = 'none';
+                
+                // Show bottom nav and glow
+                if (bottomNav) bottomNav.style.display = 'flex';
+                if (navGlow) navGlow.style.display = 'block';
+            } else if (viewId === 'ai') {
+                if (homeView) homeView.style.display = 'none';
+                if (healthView) healthView.style.display = 'none';
+                if (docsView) docsView.style.display = 'none';
+                if (aiView) aiView.style.display = 'flex';
+                const navAi = document.getElementById('nav-ai');
+                if (navAi) navAi.classList.add('active');
+                if (assistant) assistant.style.display = 'none';
+                
+                // Hide bottom nav and glow
+                if (bottomNav) bottomNav.style.display = 'none';
+                if (navGlow) navGlow.style.display = 'none';
+                
+                // Reset to welcome screen when entering chat view
+                const welcomeScreen = document.getElementById('ai-welcome-screen');
+                const messagesContainer = document.getElementById('chat-messages-container');
+                if (welcomeScreen) welcomeScreen.style.display = 'flex';
+                if (messagesContainer) {
+                    messagesContainer.style.display = 'none';
+                    messagesContainer.innerHTML = '';
+                }
+                const chatInput = document.getElementById('chat-input');
+                if (chatInput) chatInput.value = '';
             }
         }
 
-        function toggleSection(contentId, headerEl) {
-            const content = document.getElementById(contentId);
-            const chevron = headerEl.querySelector('.hs-chevron');
-            if (content) {
-                content.classList.toggle('expanded');
+        // --- FUNCIONES DE MI SALUD ---
+        function toggleGroup(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                const content = section.querySelector('.health-source-content');
+                const chevron = section.querySelector('.hs-chevron');
+                if (content) content.classList.toggle('expanded');
+                if (chevron) chevron.classList.toggle('rotated');
             }
-            if (chevron) {
-                chevron.classList.toggle('rotated');
+        }
+
+        function deleteHealthCard(id, event) {
+            event.stopPropagation();
+            if (confirm('¿Estás seguro de que deseas borrar este examen?')) {
+                const section = document.getElementById(id);
+                if (section) {
+                    section.style.opacity = '0';
+                    section.style.transform = 'scale(0.9)';
+                    setTimeout(() => section.remove(), 300);
+                }
             }
         }
 
         function toggleIaSummary(headerEl) {
-            const cardInner = headerEl.closest('.ia-summary-card-inner');
-            const preview = cardInner.querySelector('.ia-preview');
-            const verMas = cardInner.querySelector('.ia-ver-mas');
+            const card = headerEl.closest('.ia-summary-card-inner');
+            const preview = card.querySelector('.ia-preview');
+            const verMas = card.querySelector('.ia-ver-mas');
             const arrow = headerEl.querySelector('.ia-arrow');
-            
             const isHidden = preview.style.display === 'none';
             preview.style.display = isHidden ? 'block' : 'none';
             if (verMas) verMas.style.display = isHidden ? 'inline-block' : 'none';
-            if (arrow) arrow.style.transform = isHidden ? '' : 'rotate(180deg)';
+            if (arrow) arrow.classList.toggle('rotated');
         }
 
         function toggleIaFull(btn, event) {
             event.stopPropagation();
-            const cardInner = btn.closest('.ia-summary-card-inner');
-            const list = cardInner.querySelector('.ia-preview-list');
-            const fade = cardInner.querySelector('.ia-preview-fade');
+            const card = btn.closest('.ia-summary-card-inner');
+            const list = card.querySelector('.ia-preview-list');
+            const fade = card.querySelector('.ia-preview-fade');
             const isExpanded = list.dataset.expanded === 'true';
 
             if (isExpanded) {
-                // COLLAPSE: restore original preview
                 list.innerHTML = list.dataset.originalHtml;
                 list.classList.add('clamped');
                 if (fade) fade.style.display = '';
                 btn.textContent = 'Ver más';
                 list.dataset.expanded = 'false';
             } else {
-                // Save original HTML on first expand
                 if (!list.dataset.originalHtml) {
                     list.dataset.originalHtml = list.innerHTML;
                 }
 
-                // Gather items data
                 const items = Array.from(list.querySelectorAll('li'));
                 const itemsData = items.map(li => ({
                     strong: li.querySelector('strong') ? li.querySelector('strong').outerHTML : '',
@@ -1286,13 +1738,11 @@
                     isExtra: li.classList.contains('ia-extra')
                 }));
 
-                // EXPAND: replace list with expanded version
                 list.classList.remove('clamped');
                 if (fade) fade.style.display = 'none';
                 btn.textContent = 'Ver menos';
                 list.dataset.expanded = 'true';
 
-                // Build expanded list
                 list.innerHTML = '';
                 const SPEED = 14;
                 const BULLET_GAP = 300;
@@ -1300,7 +1750,7 @@
 
                 itemsData.forEach((item) => {
                     const li = document.createElement('li');
-                    li.style.opacity = '0';   // all start invisible
+                    li.style.opacity = '0';
                     li.style.transition = 'opacity 0.35s ease';
                     li.innerHTML = `${item.strong} <span class="ia-typed-text"></span>`;
                     list.appendChild(li);
@@ -1309,7 +1759,7 @@
 
                     setTimeout(() => {
                         li.style.opacity = '1';
-                        typewriterEffect(span, item.fullText, SPEED);
+                        typewriterEffect(span, item.fullText, SPEED, false);
                     }, delay);
 
                     delay += item.fullText.length * SPEED + BULLET_GAP;
@@ -1317,9 +1767,9 @@
             }
         }
 
-        function typewriterEffect(el, text, speed) {
+        function typewriterEffect(el, text, speed, append) {
             let i = 0;
-            el.textContent = '';
+            if (!append) el.textContent = '';
             el.classList.remove('done');
             el.classList.add('typing');
             function tick() {
@@ -1348,19 +1798,16 @@
             const resultsEl = document.getElementById('health-search-results');
 
             if (!query) {
-                // Restore normal view
                 listEl.style.display = '';
                 resultsEl.style.display = 'none';
                 resultsEl.innerHTML = '';
-                // Reapply the altered-only filter on all cards
                 document.querySelectorAll('.biomarker-card-slim').forEach(card => {
-                    const isAltered = card.classList.contains('critical');
+                    const isAltered = card.classList.contains('critical') || card.classList.contains('warning');
                     card.style.display = (!showOnlyAltered || isAltered) ? 'flex' : 'none';
                 });
                 return;
             }
 
-            // Collect all matching cards with section metadata
             const matches = [];
             document.querySelectorAll('.health-source-section').forEach(section => {
                 const titleEl = section.querySelector('.hsh-info h2');
@@ -1368,16 +1815,13 @@
                 const sectionTitle = titleEl ? titleEl.innerText.trim() : '';
                 const dateText = dateEl ? dateEl.innerText.trim() : '';
 
-                // Parse date for sorting (format: "10 mar 2026")
                 const months = {
                     jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
                     jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
-                    ene: 0, abr: 3, ago: 7, dic: 11,
-                    ene.: 0, feb.: 1, mar.: 2, abr.: 3, may.: 4, jun.: 5,
-                    jul.: 6, ago.: 7, sep.: 8, oct.: 9, nov.: 10, dic.: 11
+                    ene: 0, mar: 2, abr: 3, ago: 7, dic: 11
                 };
                 let sortDate = 0;
-                const parts = dateText.toLowerCase().replace('.', '').split(' ');
+                const parts = dateText.toLowerCase().split(' ');
                 if (parts.length >= 3) {
                     const d = parseInt(parts[0]);
                     const m = months[parts[1]] ?? 0;
@@ -1389,24 +1833,23 @@
                     const nameEl = card.querySelector('h5');
                     if (!nameEl) return;
                     const name = nameEl.innerText.toLowerCase();
-                    const isAltered = card.classList.contains('critical');
-                    
-                    if (name.includes(query) && (!showOnlyAltered || isAltered)) {
+                    if (name.includes(query)) {
                         matches.push({ card, sectionTitle, dateText, sortDate });
                     }
                 });
             });
 
-            // Sort: most recent first
             matches.sort((a, b) => b.sortDate - a.sortDate);
 
-            // Render results
             if (matches.length === 0) {
                 resultsEl.innerHTML = `<div style="text-align:center;padding:32px 0;color:#94a3b8;font-size:14px;">Sin resultados para "<strong>${query}</strong>"</div>`;
             } else {
                 let html = `<div style="font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:10px;">${matches.length} resultado${matches.length > 1 ? 's' : ''} · más reciente primero</div>`;
                 let lastSection = '';
                 matches.forEach(({ card, sectionTitle, dateText }) => {
+                    const isAltered = card.classList.contains('critical') || card.classList.contains('warning');
+                    if (showOnlyAltered && !isAltered) return;
+                    
                     if (sectionTitle !== lastSection) {
                         html += `<div style="font-size:11px;font-weight:700;color:#3b82f6;letter-spacing:0.5px;text-transform:uppercase;margin:12px 0 6px;opacity:0.8;">${sectionTitle} · ${dateText}</div>`;
                         lastSection = sectionTitle;
@@ -1418,73 +1861,6 @@
 
             listEl.style.display = 'none';
             resultsEl.style.display = 'block';
-        }
-
-        const dummyHistoryData = [
-            { date: '12 Oct 2025', val: '240', unit: 'mg/dL', status: 'critical', trend: 'up', source: 'Operativo Terreno' },
-            { date: '15 Sep 2025', val: '210', unit: 'mg/dL', status: 'critical', trend: 'stable', source: 'Laboratorio Central' },
-            { date: '10 Ago 2025', val: '185', unit: 'high', trend: 'down', source: 'Control Médico' },
-            { date: '05 Jul 2025', val: '160', unit: 'high', trend: 'down', source: 'Autocontrol' }
-        ];
-
-        function openHistoryModal(name, group) {
-            document.getElementById('history-modal-name').innerText = name;
-            document.getElementById('history-modal-meta').innerText = group;
-            
-            let unit = 'mg/dL';
-            document.querySelectorAll('.biomarker-card-slim').forEach(card => {
-                const titleEl = card.querySelector('h5');
-                if (titleEl && titleEl.innerText.includes(name)) {
-                    const smallEl = card.querySelector('.slim-value small');
-                    if (smallEl) {
-                        unit = smallEl.innerText;
-                    }
-                }
-            });
-
-            updateHistoryList(unit);
-            document.getElementById('history-modal').classList.add('active');
-        }
-
-        function closeHistoryModal() {
-            document.getElementById('history-modal').classList.remove('active');
-        }
-
-        function updateHistoryList(unit = 'mg/dL') {
-            const container = document.getElementById('history-data-container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            dummyHistoryData.forEach(item => {
-                const trendClass = item.trend === 'up' ? 'trend-up' : (item.trend === 'down' ? 'trend-down' : 'trend-stable');
-                const trendLabel = item.trend === 'up' ? '↑ Sube' : (item.trend === 'down' ? '↓ Baja' : '• Estable');
-
-                const html = `
-                    <div class="history-item">
-                        <div class="history-date-info">
-                            <span class="history-date">${item.date}</span>
-                            <span class="history-source">${item.source}</span>
-                        </div>
-                        <div class="history-value-info">
-                            <span class="trend-indicator ${trendClass}">${trendLabel}</span>
-                            <div class="history-val">${item.val} <small>${unit}</small></div>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += html;
-            });
-        }
-
-        function deleteHealthCard(id, event) {
-            event.stopPropagation();
-            if (confirm('¿Estás seguro de que deseas borrar este examen?')) {
-                const section = document.getElementById(id);
-                if (section) {
-                    section.style.opacity = '0';
-                    section.style.transform = 'scale(0.9)';
-                    setTimeout(() => section.remove(), 300);
-                }
-            }
         }
 
         // ── Modal Resultados listos ──
@@ -1499,7 +1875,6 @@
             updateURLModalParam('resultados');
         }
 
-        // Modificado closeResultados para redirigir/limpiar adecuadamente
         function closeResultados() {
             resultadosModal.classList.remove('active');
             resultadosBackdrop.classList.remove('active');
@@ -1512,9 +1887,9 @@
             }
         }
 
-        if (resultadosClose) resultadosClose.addEventListener('click', closeResultados);
-        if (resultadosLater) resultadosLater.addEventListener('click', closeResultados);
-        if (resultadosBackdrop) resultadosBackdrop.addEventListener('click', closeResultados);
+        resultadosClose.addEventListener('click', closeResultados);
+        resultadosLater.addEventListener('click', closeResultados);
+        resultadosBackdrop.addEventListener('click', closeResultados);
 
         function removeMedicine(id) {
             const el = document.getElementById(id);
@@ -1545,10 +1920,9 @@
         const dots = document.querySelectorAll('.dot');
 
         function nextStep() {
-            if (steps.length === 0) return;
             steps[currentStep].classList.remove('active');
             steps[currentStep].style.display = 'none';
-            if (dots.length > currentStep) dots[currentStep].classList.remove('active');
+            dots[currentStep].classList.remove('active');
 
             currentStep = (currentStep + 1) % steps.length;
 
@@ -1556,12 +1930,38 @@
             setTimeout(() => {
                 steps[currentStep].classList.add('active');
             }, 10);
-            if (dots.length > currentStep) dots[currentStep].classList.add('active');
+            dots[currentStep].classList.add('active');
         }
 
+        const propBtns = document.querySelectorAll('.prop-btn');
+        const containers = [
+            document.getElementById('proposal-1'),
+            document.getElementById('proposal-2'),
+            document.getElementById('proposal-3')
+        ];
+
+        propBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const prop = btn.getAttribute('data-prop');
+                
+                propBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                containers.forEach(c => c.style.display = 'none');
+                document.getElementById(`proposal-${prop}`).style.display = 'block';
+
+                const socialProof = document.getElementById('p3-social-proof');
+                
+                if(prop === '3') {
+                    socialProof.style.display = 'flex';
+                } else {
+                    socialProof.style.display = 'none';
+                }
+            });
+        });
+
         setInterval(() => {
-            const proposal1 = document.getElementById('proposal-1');
-            if(proposal1 && proposal1.style.display !== 'none') {
+            if(document.getElementById('proposal-1').style.display !== 'none') {
                 nextStep();
             }
         }, 6000);
@@ -1592,8 +1992,8 @@
 
         // Función para cerrar el modal
         function closeModal() {
-            if (modal) modal.classList.remove('active');
-            if (backdrop) backdrop.classList.remove('active');
+            modal.classList.remove('active');
+            backdrop.classList.remove('active');
             // Resetear al paso 1 al cerrar
             setTimeout(resetToStep1, 400);
             updateURLModalParam(null);
@@ -1601,30 +2001,17 @@
 
         // Resetear al Paso 1
         function resetToStep1() {
-            if (fileInput) fileInput.value = '';
-            const step1Ind = document.getElementById('step-indicator-1');
-            const step2Ind = document.getElementById('step-indicator-2');
-            const step3Ind = document.getElementById('step-indicator-3');
-            if (step1Ind) step1Ind.className = 'step-indicator active';
-            if (step2Ind) step2Ind.className = 'step-indicator inactive';
-            if (step3Ind) step3Ind.className = 'step-indicator inactive';
-            
-            const step1Content = document.getElementById('modal-step-1-content');
-            const step2Content = document.getElementById('modal-step-2-content');
-            const loadingContent = document.getElementById('modal-loading-content');
-            const successContent = document.getElementById('modal-success-content');
-            const reviewContent = document.getElementById('modal-step-review-content');
-            
-            if (step1Content) step1Content.style.display = 'block';
-            if (step2Content) step2Content.style.display = 'none';
-            if (loadingContent) loadingContent.style.display = 'none';
-            if (successContent) successContent.style.display = 'none';
-            if (reviewContent) reviewContent.style.display = 'none';
-            
-            if (confirmQuoteBtn) {
-                confirmQuoteBtn.innerHTML = 'Confirmar receta';
-                confirmQuoteBtn.disabled = false;
-            }
+            fileInput.value = '';
+            document.getElementById('step-indicator-1').className = 'step-indicator active';
+            document.getElementById('step-indicator-2').className = 'step-indicator inactive';
+            document.getElementById('step-indicator-3').className = 'step-indicator inactive';
+            document.getElementById('modal-step-1-content').style.display = 'block';
+            document.getElementById('modal-step-2-content').style.display = 'none';
+            document.getElementById('modal-loading-content').style.display = 'none';
+            document.getElementById('modal-success-content').style.display = 'none';
+            document.getElementById('modal-step-review-content').style.display = 'none';
+            confirmQuoteBtn.innerHTML = 'Confirmar receta';
+            confirmQuoteBtn.disabled = false;
             if (saveLaterBtn) {
                 saveLaterBtn.innerHTML = 'Guardar para cotizar luego';
                 saveLaterBtn.disabled = false;
@@ -1671,6 +2058,7 @@
                 submitQuoteBtn.style.background = '';
             }
             // Resetear pantalla de éxito a sus textos originales
+            const successContent = document.getElementById('modal-success-content');
             if (successContent) {
                 const successTitle = successContent.querySelector('.success-title');
                 const successSub = successContent.querySelector('.success-subtitle');
@@ -1691,8 +2079,8 @@
         // Función para cambiar de paso de manera consistente y recuperar estado en load/historial
         function showModalStep(stepName) {
             // Asegurar que el modal y el fondo estén activos
-            if (backdrop) backdrop.classList.add('active');
-            if (modal) modal.classList.add('active');
+            backdrop.classList.add('active');
+            modal.classList.add('active');
 
             // Ocultar todos los subcontenidos
             const contents = [
@@ -1717,38 +2105,32 @@
                 window.loadingTextTimeout = null;
             }
 
-            const step1Ind = document.getElementById('step-indicator-1');
-            const step2Ind = document.getElementById('step-indicator-2');
-            const step3Ind = document.getElementById('step-indicator-3');
-
             if (stepName === 'cotiza-upload') {
-                if (step1Ind) step1Ind.className = 'step-indicator active';
-                if (step2Ind) step2Ind.className = 'step-indicator inactive';
-                if (step3Ind) step3Ind.className = 'step-indicator inactive';
-                const step1Content = document.getElementById('modal-step-1-content');
-                if (step1Content) step1Content.style.display = 'block';
+                document.getElementById('step-indicator-1').className = 'step-indicator active';
+                document.getElementById('step-indicator-2').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-3').className = 'step-indicator inactive';
+                document.getElementById('modal-step-1-content').style.display = 'block';
             } 
             else if (stepName === 'cotiza-confirm') {
-                if (step1Ind) step1Ind.className = 'step-indicator active';
-                if (step2Ind) step2Ind.className = 'step-indicator inactive';
-                if (step3Ind) step3Ind.className = 'step-indicator inactive';
-                const step2Content = document.getElementById('modal-step-2-content');
-                if (step2Content) step2Content.style.display = 'block';
+                document.getElementById('step-indicator-1').className = 'step-indicator active';
+                document.getElementById('step-indicator-2').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-3').className = 'step-indicator inactive';
+                document.getElementById('modal-step-2-content').style.display = 'block';
 
                 // Usar logo-trinomium-card.png como mockup por defecto si no hay archivo real cargado (e.g. al refrescar)
                 const fNameEl = document.getElementById('uploaded-file-name');
                 const fSizeEl = document.getElementById('uploaded-file-size');
                 if (fNameEl && fSizeEl) {
-                    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+                    if (!fileInput.files || fileInput.files.length === 0) {
                         fNameEl.textContent = 'logo-trinomium-card.png';
                         fSizeEl.textContent = '0.01 MB';
                     }
                 }
             } 
             else if (stepName === 'cotiza-loading') {
-                if (step1Ind) step1Ind.className = 'step-indicator active';
-                if (step2Ind) step2Ind.className = 'step-indicator inactive';
-                if (step3Ind) step3Ind.className = 'step-indicator inactive';
+                document.getElementById('step-indicator-1').className = 'step-indicator active';
+                document.getElementById('step-indicator-2').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-3').className = 'step-indicator inactive';
                 
                 const loadingContent = document.getElementById('modal-loading-content');
                 if (loadingContent) loadingContent.style.display = 'block';
@@ -1787,11 +2169,10 @@
                 }, 3000);
             } 
             else if (stepName === 'cotiza-medicines') {
-                if (step1Ind) step1Ind.className = 'step-indicator inactive';
-                if (step2Ind) step2Ind.className = 'step-indicator active';
-                if (step3Ind) step3Ind.className = 'step-indicator inactive';
-                const reviewContent = document.getElementById('modal-step-review-content');
-                if (reviewContent) reviewContent.style.display = 'block';
+                document.getElementById('step-indicator-1').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-2').className = 'step-indicator active';
+                document.getElementById('step-indicator-3').className = 'step-indicator inactive';
+                document.getElementById('modal-step-review-content').style.display = 'block';
             }
         }
 
@@ -1820,13 +2201,11 @@
                     const file = e.target.files[0];
                     
                     // Actualizar detalles del archivo
-                    const fName = document.getElementById('uploaded-file-name');
-                    if (fName) fName.textContent = file.name;
+                    document.getElementById('uploaded-file-name').textContent = file.name;
                     
                     // Formatear tamaño del archivo
                     const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
-                    const fSize = document.getElementById('uploaded-file-size');
-                    if (fSize) fSize.textContent = `${sizeInMB} MB`;
+                    document.getElementById('uploaded-file-size').textContent = `${sizeInMB} MB`;
 
                     // Transición y actualización de la URL para el subpaso de confirmación
                     updateURLModalParam('cotiza-confirm');
@@ -1858,14 +2237,10 @@
                 submitQuoteBtn.innerHTML = '<iconify-icon icon="line-md:loading-twotone-loop" style="vertical-align: middle; margin-right: 8px;"></iconify-icon> Procesando cotización...';
                 
                 // Cambiar visualmente al Paso 3 en el Stepper
-                const step1Ind = document.getElementById('step-indicator-1');
-                const step2Ind = document.getElementById('step-indicator-2');
-                const step3Ind = document.getElementById('step-indicator-3');
-                if (step1Ind) step1Ind.className = 'step-indicator inactive';
-                if (step2Ind) step2Ind.className = 'step-indicator inactive';
-                if (step3Ind) step3Ind.className = 'step-indicator active';
+                document.getElementById('step-indicator-1').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-2').className = 'step-indicator inactive';
+                document.getElementById('step-indicator-3').className = 'step-indicator active';
                 
-                // Redirección dinámica
                 const redirectURL = 'https://carrito-happ.vercel.app/?case=8';
 
                 setTimeout(() => {
@@ -1900,7 +2275,7 @@
             });
         }
 
-        // ── Lógica del Selector de Vista (Mobile / Desktop / Modal) ──
+        // ── Lógica del Selector de Vista (Mobile / Modal) ──
         const viewBtns = document.querySelectorAll('.view-btn[data-view]');
         
         // Obtener la vista desde la URL (?view=...) o desde localStorage (default: mobile)
@@ -1947,8 +2322,7 @@
             const currentModal = urlParams.get('modal');
             if (currentModal && currentModal.includes('cotiza-')) {
                 const step = currentModal.substring(currentModal.indexOf('cotiza-'));
-                const newPrefix = 'movil';
-                updateURLParam('modal', `${newPrefix}-${step}`);
+                updateURLParam('modal', `movil-${step}`);
             }
         }
 
@@ -1981,29 +2355,26 @@
             // Sincronizar estado de los modales
             if (modalParam) {
                 if (modalParam === 'resultados') {
-                    if (modal) modal.classList.remove('active');
-                    if (backdrop) backdrop.classList.remove('active');
+                    modal.classList.remove('active');
+                    backdrop.classList.remove('active');
                     if (window.loadingTimeout) clearTimeout(window.loadingTimeout);
                     if (window.loadingTextTimeout) clearTimeout(window.loadingTextTimeout);
                     
-                    if (resultadosBackdrop) resultadosBackdrop.classList.add('active');
-                    if (resultadosModal) resultadosModal.classList.add('active');
+                    resultadosBackdrop.classList.add('active');
+                    resultadosModal.classList.add('active');
                 } else if (modalParam.includes('cotiza-')) {
-                    if (resultadosModal) resultadosModal.classList.remove('active');
-                    if (resultadosBackdrop) resultadosBackdrop.classList.remove('active');
+                    resultadosModal.classList.remove('active');
+                    resultadosBackdrop.classList.remove('active');
                     
                     const step = modalParam.substring(modalParam.indexOf('cotiza-'));
-                    
-                    // Asegurar consistencia de la vista
                     setViewMode('mobile');
-
                     showModalStep(step);
                 }
             } else {
-                if (modal) modal.classList.remove('active');
-                if (backdrop) backdrop.classList.remove('active');
-                if (resultadosModal) resultadosModal.classList.remove('active');
-                if (resultadosBackdrop) resultadosBackdrop.classList.remove('active');
+                modal.classList.remove('active');
+                backdrop.classList.remove('active');
+                resultadosModal.classList.remove('active');
+                resultadosBackdrop.classList.remove('active');
                 if (window.loadingTimeout) clearTimeout(window.loadingTimeout);
                 if (window.loadingTextTimeout) clearTimeout(window.loadingTextTimeout);
             }
@@ -2020,10 +2391,464 @@
                     step = initialModal.substring(initialModal.indexOf('cotiza-'));
                 }
                 
-                // Determinar y fijar la vista
                 setViewMode('mobile');
-                
                 showModalStep(step);
+            }
+        }
+
+        // --- LÓGICA DE DOCUMENTOS ---
+        let currentEditId = null;
+
+        function filterDocs(type, el) {
+            const resetButton = document.getElementById('docs-reset-filter');
+            let filterType = type;
+
+            if (type === 'all') {
+                document.querySelectorAll('.pill-ref').forEach(p => p.classList.remove('active'));
+                if (resetButton) resetButton.classList.remove('visible');
+            } else {
+                const isActive = el && el.classList.contains('active');
+                document.querySelectorAll('.pill-ref').forEach(p => p.classList.remove('active'));
+
+                if (isActive) {
+                    filterType = 'all';
+                    if (resetButton) resetButton.classList.remove('visible');
+                } else {
+                    if (el) el.classList.add('active');
+                    if (resetButton) resetButton.classList.add('visible');
+                }
+            }
+
+            const sections = document.querySelectorAll('#docs-view .list-section');
+            sections.forEach(section => {
+                let hasVisibleCard = false;
+                const cards = section.querySelectorAll('.doc-card-hq');
+                cards.forEach(card => {
+                    if (filterType === 'all' || card.dataset.type === filterType) {
+                        card.style.display = 'flex';
+                        hasVisibleCard = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                section.style.display = hasVisibleCard ? 'block' : 'none';
+            });
+        }
+
+        function openViewModal(name, type, date, icon) {
+            document.getElementById('modal-view-name').innerText = name;
+            document.getElementById('modal-view-meta').innerText = type + ' - ' + date;
+
+            const previewImg = document.getElementById('document-preview-img');
+            const previewIcon = document.getElementById('document-preview-icon');
+            if (type.toLowerCase().includes('receta')) {
+                previewImg.src = 'rx_icon_final.png';
+                previewImg.style.display = 'block';
+                if (previewIcon) previewIcon.style.display = 'none';
+            } else {
+                previewImg.style.display = 'none';
+                if (previewIcon) {
+                    previewIcon.style.display = 'block';
+                    previewIcon.setAttribute('icon', 'solar:document-text-linear');
+                }
+            }
+
+            // Update share button in modal
+            document.getElementById('modal-view-share-btn').onclick = function () {
+                openShareModal(name);
+            };
+
+            document.getElementById('view-modal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            currentEditId = id;
+            const currentName = document.getElementById(`name-${id}`).innerText;
+            const currentDate = document.getElementById(`date-${id}`).innerText;
+            document.getElementById('edit-doc-input').value = currentName;
+            document.getElementById('edit-date-input').value = currentDate;
+            document.getElementById('edit-modal').classList.add('active');
+            closeAllMenus();
+        }
+
+        document.getElementById('save-name-btn').onclick = function () {
+            const newName = document.getElementById('edit-doc-input').value;
+            const newDate = document.getElementById('edit-date-input').value;
+
+            if (newName && currentEditId) {
+                document.getElementById(`name-${currentEditId}`).innerText = newName;
+                document.getElementById(`date-${currentEditId}`).innerText = newDate;
+
+                // Also update the onclick of the card to reflect the new data in the view modal
+                const card = document.getElementById(`name-${currentEditId}`).closest('.doc-card-hq');
+                if (card) {
+                    const onclickStr = card.getAttribute('onclick');
+                    if (onclickStr) {
+                        const newOnclick = onclickStr.replace(/'[^']*'/, `'${newName}'`).replace(/(openViewModal\('[^']*',\s*'[^']*',\s*)'[^']*'/, `$1'${newDate}'`);
+                        card.setAttribute('onclick', newOnclick);
+                    }
+                }
+            }
+            closeModal('edit-modal');
+        };
+
+        function openShareModal(name) {
+            document.getElementById('share-email-input').value = '';
+            document.getElementById('share-modal').classList.add('active');
+        }
+
+        function sendEmailShare() {
+            const email = document.getElementById('share-email-input').value;
+            if (email && email.includes('@')) {
+                alert(`Documento compartido exitosamente con ${email}`);
+                closeModal('share-modal');
+            } else {
+                alert('Por favor, ingresa un correo electrónico válido.');
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function shareDoc(id) {
+            const name = document.getElementById('name-' + id).innerText;
+            openShareModal(name);
+        }
+
+        function toggleDocMenu(id, event) {
+            event.stopPropagation();
+            const btn = event.currentTarget;
+            const container = btn.closest('.doc-card-hq') || btn.closest('.health-source-section');
+            const menu = document.getElementById(`menu-${id}`);
+            
+            const isActive = menu.classList.contains('active');
+            
+            // Close all others
+            document.querySelectorAll('.doc-dropdown').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.doc-card-hq, .health-source-section').forEach(c => c.classList.remove('menu-open'));
+
+            if (!isActive && menu) {
+                menu.classList.add('active');
+                if (container) container.classList.add('menu-open');
+            }
+        }
+
+        function downloadDoc(id) {
+            alert('Descargando documento...');
+            closeAllMenus();
+        }
+
+        function deleteDoc(id) {
+            if (confirm('¿Estás seguro de que deseas borrar este documento?')) {
+                const card = document.getElementById(`menu-${id}`).closest('.doc-card-hq');
+                if (card) {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.9)';
+                    setTimeout(() => card.remove(), 300);
+                }
+            }
+        }
+
+        function closeAllMenus() {
+            document.querySelectorAll('.doc-dropdown').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.doc-card-hq').forEach(c => c.classList.remove('menu-open'));
+        }
+
+        document.addEventListener('click', closeAllMenus);
+
+        function handleUpload(input) {
+            if (input.files && input.files[0]) {
+                const fileName = input.files[0].name;
+                
+                // Show Upload Modal
+                const modal = document.getElementById('upload-modal');
+                const loadingUI = document.getElementById('upload-loading-ui');
+                const successUI = document.getElementById('upload-success-ui');
+                const filenameSpan = document.getElementById('upload-modal-filename');
+                const successFilenameSpan = document.getElementById('upload-success-filename');
+                
+                // Reset steps
+                const step1 = document.getElementById('step-detecting');
+                const step2 = document.getElementById('step-validating');
+                const step3 = document.getElementById('step-finalizing');
+                [step1, step2, step3].forEach(s => {
+                   if(s) s.className = 'analysis-step';
+                });
+                
+                filenameSpan.textContent = fileName;
+                successFilenameSpan.textContent = fileName;
+                
+                loadingUI.style.display = 'flex';
+                successUI.style.display = 'none';
+                modal.classList.add('active');
+                
+                // Step 1: Detectando
+                setTimeout(() => {
+                   if(step1) step1.classList.add('active');
+                }, 500);
+
+                // Step 2: Validando
+                setTimeout(() => {
+                    if(step1){
+                        step1.classList.remove('active');
+                        step1.classList.add('done');
+                    }
+                    if(step2) step2.classList.add('active');
+                }, 2000);
+
+                // Step 3: Finalizando
+                setTimeout(() => {
+                    if(step2){
+                        step2.classList.remove('active');
+                        step2.classList.add('done');
+                    }
+                    if(step3) step3.classList.add('active');
+                }, 4000);
+                
+                // Show Success
+                setTimeout(() => {
+                    if(step3){
+                        step3.classList.remove('active');
+                        step3.classList.add('done');
+                    }
+                    setTimeout(() => {
+                        loadingUI.style.display = 'none';
+                        successUI.style.display = 'flex';
+                        input.value = '';
+                    }, 500);
+                }, 6000);
+            }
+        }
+
+        function analyzeDoc(id) {
+            const docName = document.getElementById(`name-${id}`).innerText;
+            
+            // Reset upload modal UI
+            const modal = document.getElementById('upload-modal');
+            const loadingUI = document.getElementById('upload-loading-ui');
+            const successUI = document.getElementById('upload-success-ui');
+            const filenameSpan = document.getElementById('upload-modal-filename');
+            const successFilenameSpan = document.getElementById('upload-success-filename');
+            
+            const step1 = document.getElementById('step-detecting');
+            const step2 = document.getElementById('step-validating');
+            const step3 = document.getElementById('step-finalizing');
+            [step1, step2, step3].forEach(s => {
+               if(s) s.className = 'analysis-step';
+            });
+            
+            filenameSpan.textContent = docName;
+            successFilenameSpan.textContent = docName;
+            
+            loadingUI.style.display = 'flex';
+            successUI.style.display = 'none';
+            modal.classList.add('active');
+            closeAllMenus();
+            
+            // Step 1: Detectando
+            setTimeout(() => {
+               if(step1) step1.classList.add('active');
+            }, 500);
+
+            // Step 2: Validando
+            setTimeout(() => {
+                if(step1){
+                    step1.classList.remove('active');
+                    step1.classList.add('done');
+                }
+                if(step2) step2.classList.add('active');
+            }, 2000);
+
+            // Step 3: Finalizando
+            setTimeout(() => {
+                if(step2){
+                    step2.classList.remove('active');
+                    step2.classList.add('done');
+                }
+                if(step3) step3.classList.add('active');
+            }, 4000);
+            
+            // Show Success
+            setTimeout(() => {
+                if(step3){
+                    step3.classList.remove('active');
+                    step3.classList.add('done');
+                }
+                setTimeout(() => {
+                    loadingUI.style.display = 'none';
+                    successUI.style.display = 'flex';
+                }, 500);
+            }, 6000);
+        }
+
+        function quoteDoc(id) {
+            closeAllMenus();
+            openModal();
+        }
+
+        function viewCart(id) {
+            closeAllMenus();
+            window.location.href = 'https://carrito-happ.vercel.app/?case=8';
+        }
+
+        // --- LÓGICA DE HAPP IA ---
+        function startSuggestedChat(topic) {
+            const welcomeScreen = document.getElementById('ai-welcome-screen');
+            const messagesContainer = document.getElementById('chat-messages-container');
+            
+            if (welcomeScreen) welcomeScreen.style.display = 'none';
+            if (messagesContainer) {
+                messagesContainer.style.display = 'flex';
+                messagesContainer.innerHTML = ''; // Clear previous
+            }
+            
+            // Add user bubble
+            addChatBubble(topic, true);
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Mock responses
+            let responseText = "";
+            if (topic === 'tu seguro') {
+                responseText = "Con tu seguro actual de <strong>Isapre Colmena</strong>, tienes una cobertura preferente del <strong>60% en medicamentos genéricos</strong> y del 40% en medicamentos de marca en farmacias en convenio. ¿Te gustaría ver las farmacias cercanas?";
+            } else if (topic === 'tus beneficios') {
+                responseText = "En <strong>happ</strong> tienes acceso a los siguientes beneficios activos:\n<ul><li>Telemedicina general 100% copago cero e ilimitada.</li><li>Hasta 60% de descuento en farmacias Cruz Verde y Salcobrand.</li><li>Kinesiología y psicología con tarifa preferencial de $9.990 CLP.</li></ul>";
+            } else if (topic === 'tu previsión de salud') {
+                responseText = "Actualmente registramos tu cotización del 7% legal en Fonasa. Tienes un total acumulado de <strong>$45.230 CLP en excedentes</strong> que puedes utilizar para costear el copago de tus recetas directamente desde nuestro carro de compras.";
+            } else {
+                responseText = "¡Hola! Estoy aquí para resolver tus dudas sobre tu seguro, beneficios o previsión de salud. ¿Qué consulta tienes?";
+            }
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                addChatBubble(responseText, false);
+            }, 1200);
+        }
+
+        function handleSendMsg() {
+            const input = document.getElementById('chat-input');
+            const query = input.value.trim();
+            if (!query) return;
+            
+            const welcomeScreen = document.getElementById('ai-welcome-screen');
+            const messagesContainer = document.getElementById('chat-messages-container');
+            
+            if (welcomeScreen && welcomeScreen.style.display !== 'none') {
+                welcomeScreen.style.display = 'none';
+            }
+            if (messagesContainer && messagesContainer.style.display === 'none') {
+                messagesContainer.style.display = 'flex';
+                messagesContainer.innerHTML = '';
+            }
+            
+            // Add user message
+            addChatBubble(query, true);
+            input.value = '';
+            
+            // Show typing
+            showTypingIndicator();
+            
+            // Mock dynamic response
+            let responseText = `He recibido tu consulta sobre "${query}". Estoy buscando en tu perfil de salud de Isapre y Fonasa... Actualmente cuentas con cobertura activa y puedes realizar compras de medicamentos con despacho inmediato.`;
+            
+            // Special custom checks
+            const q = query.toLowerCase();
+            if (q.includes('seguro') || q.includes('cobertura') || q.includes('isapre') || q.includes('colmena')) {
+                responseText = "Con tu seguro de Isapre Colmena tienes una cobertura preferente de hasta 60% en genéricos y 40% en medicamentos de marca en locales adheridos.";
+            } else if (q.includes('beneficio') || q.includes('descuento') || q.includes('gratis') || q.includes('telemed')) {
+                responseText = "Recuerda que con happ tienes telemedicina ilimitada costo cero y convenios de descuento del 60% en Cruz Verde y Salcobrand.";
+            } else if (q.includes('previs') || q.includes('excedent') || q.includes('fonasa') || q.includes('plata') || q.includes('dinero')) {
+                responseText = "Tu previsión registra excedentes acumulados por un valor de $45.230 CLP, aptos para copagos y compras farmacéuticas en happ.";
+            }
+            
+            setTimeout(() => {
+                hideTypingIndicator();
+                addChatBubble(responseText, false);
+            }, 1500);
+        }
+
+        function addChatBubble(text, isUser) {
+            const messagesContainer = document.getElementById('chat-messages-container');
+            if (!messagesContainer) return;
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isUser ? 'message user-message' : 'message bot-message';
+            
+            let bubbleHtml = `<div class="message-bubble">${text}</div>`;
+            
+            if (!isUser) {
+                bubbleHtml = `
+                    <div class="bot-message-avatar">
+                        <img src="robot.png" alt="Happ IA">
+                    </div>
+                    <div class="message-bubble">${text}</div>
+                `;
+            }
+            
+            msgDiv.innerHTML = bubbleHtml;
+            messagesContainer.appendChild(msgDiv);
+            
+            // Auto scroll to bottom
+            const chatContent = document.querySelector('.chat-content');
+            if (chatContent) {
+                chatContent.scrollTo({
+                    top: chatContent.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chat-messages-container');
+            if (!messagesContainer) return;
+            
+            // Remove if exists
+            hideTypingIndicator();
+            
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message typing-indicator-container';
+            typingDiv.id = 'typing-indicator-msg';
+            
+            typingDiv.innerHTML = `
+                <div class="bot-message-avatar">
+                    <img src="robot.png" alt="Happ IA">
+                </div>
+                <div class="message-bubble" style="padding: 10px 14px;">
+                    <div class="typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            
+            const chatContent = document.querySelector('.chat-content');
+            if (chatContent) {
+                chatContent.scrollTo({
+                    top: chatContent.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator-msg');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Chip carousel: clicking a chip sends it as a message
+        function sendChip(btn) {
+            const text = btn.textContent.trim();
+            const input = document.getElementById('chat-input');
+            if (input) {
+                input.value = text;
+                handleSendMsg();
             }
         }
     </script>
