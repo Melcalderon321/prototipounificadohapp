@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Clientes - Tehuentec Dark</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="bg-glow-container">
+        <div class="bg-glow glow-1"></div>
+        <div class="bg-glow glow-2"></div>
+        <div class="bg-glow glow-3"></div>
+    </div>
+
+
+
+    <div class="viewport-switcher">
+        <button class="view-btn" id="view-mob" onclick="switchView('mobile')" title="Vista Mobile">
+            <ion-icon name="smartphone-outline"></ion-icon>
+        </button>
+        <button class="view-btn" id="view-desk" onclick="switchView('desktop')" title="Vista Desktop (1440px)">
+            <ion-icon name="desktop-outline"></ion-icon>
+        </button>
+    </div>
+
+    <button class="tour-restart-btn" onclick="localStorage.removeItem('tht-tour-done'); tourStart();" title="Iniciar tour">
+        <ion-icon name="map-outline"></ion-icon>
+    </button>
+
+    <header class="header">
+        <img src="iso.png" alt="Tehuentec Logo" class="logo">
+    </header>
+
+    <div class="user-profile">
+        <div class="user-info">
+            <img src="tehuentec-footer.png" alt="Tehuentec" style="width: 150px; height: auto; margin: 0 auto 15px auto; display: block;">
+            <h1>Bienvenido al Portal de Clientes de Tehuentec</h1>
+            <p>Un espacio creado para simplificar tu gestión y acompañarte en cada paso de tu estrategia digital.</p>
+        </div>
+    </div>
+
+
+
+    <main class="container">
+        
+        <!-- App Grid Section -->
+        <section style="margin-bottom: 30px;">
+            <div class="app-grid">
+                <!-- 1. Servicios -->
+                <a href="https://admin.tehuentec.com" target="_blank" class="app-card" id="servicios-btn">
+                    <div class="app-icon-box" style="color: var(--accent-green);">
+                        <ion-icon name="briefcase-outline"></ion-icon>
+                    </div>
+                    <span>Mis Servicios</span>
+                </a>
+
+                <!-- 2. Facturación -->
+                <button class="app-card" id="facturacion-btn" onclick="toggleFacturacion()">
+                    <div class="app-icon-box" style="color: var(--accent-green);">
+                        <ion-icon name="receipt-outline"></ion-icon>
+                    </div>
+                    <span>Facturación</span>
+                </button>
+
+                <!-- 3. Nueva Gestión -->
+                <button class="app-card orange-hover" id="nueva-gestion-btn" onclick="openModal()">
+                    <div class="app-icon-box" style="color: var(--accent-orange); background: rgba(250, 84, 50, 0.1);">
+                        <ion-icon name="add-circle-outline"></ion-icon>
+                    </div>
+                    <span>Nueva Gestión</span>
+                </button>
+
+                <!-- 4. Recursos -->
+                <a href="recursos.html" class="app-card" id="recursos-btn-link">
+                    <div class="app-icon-box" style="color: #FFF;">
+                        <ion-icon name="library-outline"></ion-icon>
+                    </div>
+                    <span>Recursos Útiles</span>
+                </a>
+
+                <!-- 5. Horarios -->
+                <button class="app-card" id="hours-btn" onclick="toggleHours()">
+                    <div class="app-icon-box" style="color: #FFF;">
+                        <ion-icon name="time-outline"></ion-icon>
+                    </div>
+                    <span>Horarios</span>
+                </button>
+
+                <!-- 6. Centro de Ayuda -->
+                <a href="#faq-section" class="app-card" id="faqs-btn" onclick="document.getElementById('faq-section').scrollIntoView({behavior: 'smooth'})">
+                    <div class="app-icon-box" style="color: #FFF;">
+                        <ion-icon name="help-circle-outline"></ion-icon>
+                    </div>
+                    <span>Ayuda (FAQs)</span>
+                </a>
+            </div>
+
+            <!-- Horarios Expansion Box -->
+            <div id="hours-details" class="expansion-box" style="margin-top: 15px;">
+                <div style="text-align: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span class="section-tag" style="margin-bottom: 5px; font-size: 0.7rem;">Presencia mundial</span>
+                    <p style="font-weight: 700; font-size: 1.15rem; color: #FFF; margin-bottom: 8px;">Estamos cerca, estés donde estés.</p>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px;">
+                        Nuestro equipo te atiende de lunes a viernes de 8 a 18 h (hora ARG).
+                    </p>
+                    <p style="color: var(--accent-green); font-size: 0.85rem; font-weight: 600;">
+                        Conocé los horarios según tu país:
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/ar.png" alt="Argentina" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Argentina</span>
+                        <span style="color: #FFF;">09:00 - 18:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/cl.png" alt="Chile" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Chile</span>
+                        <span style="color: #FFF;">08:00 - 17:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/us.png" alt="USA" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> USA (EST)</span>
+                        <span style="color: #FFF;">07:00 - 16:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/co.png" alt="Colombia" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Colombia</span>
+                        <span style="color: #FFF;">07:00 - 16:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/es.png" alt="España" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> España</span>
+                        <span style="color: #FFF;">13:00 - 22:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/do.png" alt="Rep. Dominicana" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Rep. Dom.</span>
+                        <span style="color: #FFF;">08:00 - 17:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/pe.png" alt="Perú" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Perú</span>
+                        <span style="color: #FFF;">07:00 - 16:00</span>
+                    </div>
+                    <div class="timezone-item">
+                        <span style="display: flex; align-items: center; gap: 8px;"><img src="https://flagcdn.com/w40/de.png" alt="Alemania" style="width: 20px; height: auto; border-radius: 2px; filter: saturate(1.2);"> Alemania</span>
+                        <span style="color: #FFF;">13:00 - 22:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Green Brand Banner -->
+        <div class="card" style="background: linear-gradient(135deg, #0a3d22 0%, #0dcc67 100%); border: none; overflow: hidden; position: relative; padding: 30px;">
+            <img src="enmascarar-grupo-11.png" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 160%; opacity: 0.7; mix-blend-mode: screen; pointer-events: none; z-index: 0;">
+            <div style="position: relative; z-index: 1;">
+                <span style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.6); display: block; margin-bottom: 8px;">Tehuentec &middot; 20 a&ntilde;os</span>
+                <h3 style="color: white; font-size: 1.3rem; line-height: 1.25; margin-bottom: 8px; font-weight: 800;">Acceso total a tus activos en cualquier momento.</h3>
+                <p style="color: rgba(255,255,255,0.75); font-size: 0.85rem; line-height: 1.5;">La trazabilidad de tu negocio en tiempo real.</p>
+            </div>
+        </div>
+
+        <!-- Section: FAQ -->
+        <section class="card" id="faq-section">
+            <span class="section-tag">Centro de ayuda</span>
+            <h2 class="section-title" style="margin-bottom: 12px;">¿Tenés dudas? Respondemos las más comunes.</h2>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; max-width: 440px; margin: 0 auto 25px auto; line-height: 1.6;">
+                Buscá tu consulta o explorá por categoría.<br>
+                Cada artículo fue pensado para guiarte con ejemplos, capturas y soluciones concretas.
+            </p>
+            
+            
+
+            <div id="faq-list">
+                <!-- Dynamic Content -->
+            </div>
+
+            <div style="margin-top: 25px; display: flex; justify-content: center;">
+                <a href="#" style="color: var(--accent-green); text-decoration: none; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 5px;">
+                    Ver más <ion-icon name="arrow-forward-outline"></ion-icon>
+                </a>
+            </div>
+        </section>
+
+        <!-- AI Agent Banner -->
+        <div class="card" style="background: linear-gradient(135deg, #0a3d22 0%, #0dcc67 100%); border: none; overflow: hidden; position: relative; padding: 10px 30px;">
+            <img src="enmascarar-grupo-11.png" alt="" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 160%; opacity: 0.7; mix-blend-mode: screen; pointer-events: none; z-index: 0;">
+            <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 14px;">
+                <img src="robot.png" alt="Agente IA" style="width: 95px; height: auto; border-radius: 12px; flex-shrink: 0;">
+                <div>
+                    <h3 style="color: white; font-size: 1.25rem; line-height: 1.25; font-weight: 800; margin-bottom: 5px;">Nuevo agente con IA</h3>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 0.85rem; line-height: 1.4;">Para responderte cuando necesites</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Call (Hideable) -->
+        <div id="call-card" class="card" style="background: rgba(255, 87, 51, 0.05); border-color: rgba(255, 87, 51, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                <div>
+                    <h3 style="color: var(--accent-orange); font-size: 1rem; margin-bottom: 5px;">¿No encontraste lo que buscabas?</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);"> Coordiná una llamada con nuestro equipo y resolvé tus dudas en minutos.
+ Te acompañamos en todo momento.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="ver-disponibilidad-btn" onclick="window.location.href='https://calendly.com/tehuentec'">
+                <span>Ver disponibilidad</span>
+                <ion-icon name="calendar-number-outline"></ion-icon>
+            </button>
+        </div>
+
+
+        <!-- Section: Closing / Partner -->
+        <section class="pills-container animate-fade" style="padding: 10px 0 0 0; text-align: center; position: relative; overflow: hidden; border: none; box-shadow: none; border-radius: 0; background: transparent;">
+
+
+            <div style="position: relative; z-index: 1;">
+            <style>
+                @keyframes float-logo {
+                    0% { transform: translateY(0px); }
+                    50% { transform: translateY(-8px); }
+                    100% { transform: translateY(0px); }
+                }
+                .floating-small-logo {
+                    width: 45px;
+                    height: auto;
+                    margin: 0 auto 10px auto;
+                    display: block;
+                    animation: float-logo 3s ease-in-out infinite;
+                    filter: brightness(0) invert(1);
+                }
+            </style>
+            <img src="iso.png" alt="Tehuentec" class="floating-small-logo">
+            <h2 class="pills-title" style="margin-bottom: 0; min-height: 40px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                <span id="rotating-title" style="transition: all 0.5s ease; opacity: 1; transform: translateX(0); display: inline-block; text-transform: uppercase; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; font-weight: 800; letter-spacing: 1.5px;">Ecosistemas de performance</span>
+            </h2>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-branded">
+        <div class="footer-content">
+            <img src="footer-logo.svg" alt="Tehuentec" class="footer-logo">
+            <div class="footer-info">
+                <p>Diseño y desarrollo web realizado por <a href="https://tehuentec.com" target="_blank">Tehuentec</a> by THT Corporation</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Solicitud -->
+    <div id="modal-solicitud" class="modal-overlay" onclick="closeModalOnOutsideClick(event)">
+        <div class="card modal-card">
+            <div class="close-modal" onclick="closeModal()">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+            
+            <span class="section-tag" style="margin-bottom: 5px;">Nueva Gestión</span>
+            <h3 style="color: #FFF; font-size: 1.4rem; margin-bottom: 10px; font-family: 'Poppins', sans-serif; text-align: center;">¿Qué necesitás gestionar hoy?</h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-bottom: 25px; line-height: 1.5;">
+                Elegí el tipo de solicitud que querés hacer y completá los datos. Cada consulta será derivada al equipo correspondiente para que recibas una respuesta clara y rápida.
+            </p>
+
+            <div class="custom-dropdown" id="request-dropdown">
+                <div class="dropdown-header" onclick="toggleDropdown()">
+                    <span id="selected-label">Motivo de Gestión</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                </div>
+                <div class="dropdown-options" id="dropdown-options">
+                    <div class="dropdown-item" onclick="selectDropdownOption('Cambios web')">Cambios web</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Campañas')">Campañas</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Estrategia')">Estrategia</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Redes sociales')">Redes sociales</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Nuevo producto')">Nuevo producto</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Reclamos')">Reclamos</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Facturación')">Facturación</div>
+                    <div class="dropdown-item" onclick="selectDropdownOption('Otro')">Otro</div>
+                </div>
+            </div>
+
+            <form id="request-form" onsubmit="handleForm(event)">
+                <div class="float-label-group">
+                    <input type="text" id="input-nombre" placeholder=" " class="search-input float-input" required>
+                    <label for="input-nombre" class="float-label">Tu nombre</label>
+                </div>
+                <div class="float-label-group">
+                    <input type="text" id="input-empresa" placeholder=" " class="search-input float-input" required>
+                    <label for="input-empresa" class="float-label">Empresa</label>
+                </div>
+                <div class="float-label-group">
+                    <input type="email" id="input-email" placeholder=" " class="search-input float-input" required>
+                    <label for="input-email" class="float-label">Email de contacto</label>
+                </div>
+                <div class="float-label-group">
+                    <textarea id="input-detalle" placeholder=" " class="search-input float-input float-textarea" required></textarea>
+                    <label for="input-detalle" class="float-label">Detalle de tu solicitud...</label>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <label class="file-upload-label">
+                        <ion-icon name="cloud-upload-outline" style="font-size: 1.2rem;"></ion-icon>
+                        <span id="file-name-display">Adjuntar archivos (Opcional)</span>
+                        <input type="file" id="file-upload" style="display: none;" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.rar" onchange="updateFileName(this)">
+                    </label>
+                </div>
+
+                <label class="urgent-selection" id="urgent-label">
+                    <input type="checkbox" id="is-urgent" onchange="toggleUrgent(this)">
+                    <div class="check-circle">
+                        <ion-icon name="checkmark-sharp"></ion-icon>
+                    </div>
+                    <ion-icon name="flame"></ion-icon>
+                    <span>Pedido urgente</span>
+                </label>
+                <div class="disclaimer-box">
+                    <ion-icon name="alert-circle" class="disclaimer-icon"></ion-icon> 
+                    <span class="disclaimer-text">El email es el principal canal para respuestas urgentes.</span>
+                </div>
+
+                <button type="submit" class="btn btn-green" style="justify-content: center;">
+                    <span>Enviar solicitud</span>
+                </button>
+            </form>
+
+            <div id="success-message" style="display: none; text-align: center; padding: 40px 20px;">
+                <div class="faq-icon-box" style="width: 80px; height: 80px; margin: 0 auto 20px;">
+                    <ion-icon name="checkmark-done-outline" style="font-size: 2.5rem;"></ion-icon>
+                </div>
+                <h3 style="margin-bottom: 10px;">¡Solicitud Recibida!</h3>
+                <p id="success-description" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                    Gracias por tu mensaje. Tu consulta fue enviada correctamente y será derivada al sector correspondiente.<br>
+                    Recibirás una respuesta dentro de las próximas 24 a 48 horas hábiles.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Facturación -->
+    <div id="modal-facturacion" class="modal-overlay" onclick="closeFacturacionModalOnOutsideClick(event)">
+        <div class="card modal-card" style="text-align: center;">
+            <div class="close-modal" onclick="closeFacturacionModal()">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+            
+            <span class="section-tag" style="margin-bottom: 5px;">Acceso a Facturación / Admin</span>
+            <h3 style="color: #FFF; font-size: 1.4rem; margin-bottom: 10px; font-family: 'Poppins', sans-serif;">Accedé a tu administrador</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5;">Desde aquí podés consultar tu saldo, pagar facturas o ver detalles de tu campaña.</p>
+            
+            <a href="https://admin.tehuentec.com" target="_blank" class="resource-item" style="border-color: rgba(13, 204, 103, 0.3); background: rgba(13, 204, 103, 0.05); margin-bottom: 25px; text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 15px; border-radius: var(--radius-md); transition: var(--transition);">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <ion-icon name="lock-open-outline" style="color: var(--accent-green); font-size: 1.2rem;"></ion-icon>
+                    <span style="color: #FFF; font-weight: 600;">Ir al Admin</span>
+                </div>
+                <ion-icon name="open-outline" style="color: var(--accent-green); font-size: 1.1rem;"></ion-icon>
+            </a>
+
+            <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; gap: 15px; text-align: left;">
+                <p style="font-size: 0.85rem; color: #FFF; margin: 0; font-weight: 600; flex: 1;">¿No tenés usuario o contraseña?</p>
+                <button class="btn-outline" style="font-size: 0.8rem; padding: 10px 16px; border-radius: 10px; cursor: pointer; transition: var(--transition); border-color: rgba(255, 255, 255, 0.15); flex-shrink: 0;" onclick="openSolicitarAltaFromFacturacion()">
+                    <span>Solicitalo aquí</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="modal-rating" class="modal-overlay" onclick="closeRatingModalOnOutsideClick(event)">
+        <div class="card modal-card" style="text-align: center;">
+            <div class="close-modal" onclick="closeRatingModal()">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+            <img src="iso.png" alt="Logo Tehuentec" class="rating-logo" style="width: 60px; height: auto; margin: 0 auto 20px; display: block;">
+            
+            <h3 style="margin-bottom: 10px; color: #FFF;">¿Cómo calificarías nuestro servicio?</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 25px;">Tu opinión nos ayuda a mejorar continuamente.</p>
+
+            <div class="star-rating" id="star-rating-container">
+                <ion-icon name="star-outline" data-value="1" onclick="selectRating(1)"></ion-icon>
+                <ion-icon name="star-outline" data-value="2" onclick="selectRating(2)"></ion-icon>
+                <ion-icon name="star-outline" data-value="3" onclick="selectRating(3)"></ion-icon>
+                <ion-icon name="star-outline" data-value="4" onclick="selectRating(4)"></ion-icon>
+                <ion-icon name="star-outline" data-value="5" onclick="selectRating(5)"></ion-icon>
+            </div>
+
+            <textarea id="rating-comments" placeholder="Déjanos un comentario (opcional)..." class="search-input" style="min-height: 100px; resize: none; margin-top: 20px; display: none;"></textarea>
+
+            <button id="submit-rating-btn" class="btn btn-primary" style="justify-content: center; margin-top: 25px; opacity: 0.5; pointer-events: none;" onclick="submitRating()">
+                <span>Enviar calificación</span>
+            </button>
+
+            <div id="rating-success" style="display: none; margin-top: 20px;">
+                <p style="color: var(--accent-green); font-weight: 600;">¡Gracias por tu feedback!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Rating Button -->
+    <button class="fab-rating" id="fab-btn" onclick="openRatingModal()" title="Calificar Servicio">
+        <div class="fab-tooltip">
+            <div class="fab-stars">
+                <ion-icon name="star"></ion-icon>
+                <ion-icon name="star"></ion-icon>
+                <ion-icon name="star"></ion-icon>
+                <ion-icon name="star"></ion-icon>
+                <ion-icon name="star"></ion-icon>
+            </div>
+            <span>Calificar servicio</span>
+        </div>
+        <img src="grupo-4809.png" alt="Calificar" style="width: 24px; height: auto;">
+    </button>
+
+    <!-- Onboarding Tour -->
+    <div id="tour-overlay" style="display:none;"></div>
+    <div id="tour-highlight" style="display:none;"></div>
+    <div id="tour-tooltip" style="display:none;">
+
+        <p id="tour-desc"></p>
+        <div class="tour-actions">
+            <button id="tour-skip" onclick="tourSkip()">Saltar</button>
+            <button id="tour-next" onclick="tourNext()">Siguiente →</button>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
